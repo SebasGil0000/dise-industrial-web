@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+
+/**
+ * Dedicated conversion layout stub for Stage 1 Google Ads landing modules.
+ * Keeps top navigation minimal so paid-search traffic converts without distractions.
+ */
+interface Props {
+  title: string;
+  description: string;
+  campaignSlug: string;
+  serviceCategory: string;
+}
+
+const { title, description, campaignSlug, serviceCategory } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page-key={`modulo-${campaignSlug}`} data-service-category={serviceCategory}>
+    <header class="bg-navy-950 text-white border-b border-white/15">
+      <div class="max-w-[1120px] mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="font-extrabold text-sm tracking-[0.08em] text-white no-underline">
+          DISE<span class="font-medium text-steel-400 ml-1">Industrial</span>
+        </a>
+        <a
+          href={`tel:${SITE.contact.phoneE164}`}
+          data-track-event="contact_intent"
+          data-track-channel="phone"
+          data-track-placement="campaign_header"
+          data-track-service={serviceCategory}
+          class="font-mono text-xs text-white/85 hover:text-white no-underline"
+        >
+          Tel. {SITE.contact.phoneDisplay}
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="bg-navy-950 text-white/55 text-xs py-6 px-6 border-t border-white/15">
+      <div class="max-w-[1120px] mx-auto flex flex-col sm:flex-row justify-between gap-2">
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
+        <span>{SITE.disclaimers.general}</span>
+      </div>
+    </footer>
+  </body>
+</html>

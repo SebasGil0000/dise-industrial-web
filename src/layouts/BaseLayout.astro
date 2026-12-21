@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  pageKey?: string;
+  showScrollLine?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  pageKey = 'inicio',
+  showScrollLine = true,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  email: SITE.contact.email,
+  telephone: '+52-722-722-2581',
+  description: SITE.description,
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+
+    {/* Modular GTM hook: stays inert until PUBLIC_ENABLE_GTM=true */}
+    {
+      SITE.tracking.enableGtm && SITE.tracking.gtmId && (
+        <script
+          is:inline
+          define:vars={{ gtmId: SITE.tracking.gtmId }}
+        >
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        </script>
+      )
+    }
+  </head>
+  <body data-page-key={pageKey}>
+    {
+      SITE.tracking.enableGtm && SITE.tracking.gtmId && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${SITE.tracking.gtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+          />
+        </noscript>
+      )
+    }
+
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-navy-950 focus:text-white focus:px-4 focus:py-2"
+    >
+      Ir al contenido
+    </a>
+
+    {showScrollLine && <div class="scroll-line" aria-hidden="true" />}
+
+    <Navbar currentPath={Astro.url.pathname} />
+
+    <div id="contenido">
+      <slot />
+    </div>
+
+    <Footer />
+
+    <script>
+      import { trackEvent } from '../lib/tracking';
+
+      const pageKey = document.body.dataset.pageKey || 'inicio';
+      document.querySelectorAll<HTMLElement>('[data-track-event]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const ev = el.dataset.trackEvent as
+            | 'contact_intent'
+            | 'catalog_open'
+            | 'lab_selection_quote';
+          if (!ev) return;
+          trackEvent({
+            event: ev,
+            contact_channel: el.dataset.trackChannel as
+              | 'whatsapp'
+              | 'email'
+              | 'phone'
+              | undefined,
+            contact_placement: el.dataset.trackPlacement,
+            service_category: el.dataset.trackService,
+            catalog_category: el.dataset.trackCatalog,
+            landing_page: pageKey,
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# DISE Industrial — Hostinger Apache / LiteSpeed rules
+RewriteEngine On
+
+# Legacy .html routes redirected cleanly to new directory URLs (301)
+RewriteRule ^laboratorio\.html$ /laboratorio/ [R=301,L]
+RewriteRule ^consultoria-stps\.html$ /consultoria-stps/ [R=301,L]
+RewriteRule ^capacitacion\.html$ /capacitacion/ [R=301,L]
+RewriteRule ^epp\.html$ / [R=301,L]

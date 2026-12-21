@@ -1,0 +1,83 @@
+---
+import { SITE } from '../config/site';
+---
+
+<footer class="bg-navy-950 text-white/65 border-t border-white/15">
+  <div class="max-w-[1240px] mx-auto px-6 md:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
+      <div>
+        <a href="/" class="font-extrabold text-sm tracking-[0.08em] text-white no-underline">
+          DISE<span class="font-medium text-steel-400 ml-1">Industrial</span>
+        </a>
+        <p class="text-xs text-white/60 mt-3 max-w-xs leading-relaxed">
+          Seguridad industrial, estudios de laboratorio, medio ambiente, capacitación y protección civil.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-mono text-[11px] tracking-[0.12em] uppercase text-steel-400 mb-3">
+          Servicios
+        </h2>
+        <ul class="space-y-2 text-xs list-none">
+          {
+            SITE.nav.map((item) => (
+              <li>
+                <a href={item.href} class="text-white/75 hover:text-white no-underline transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-mono text-[11px] tracking-[0.12em] uppercase text-steel-400 mb-3">
+          Contacto comercial
+        </h2>
+        <ul class="space-y-2 text-xs list-none">
+          <li>
+            <a
+              href={`tel:${SITE.contact.phoneE164}`}
+              data-track-event="contact_intent"
+              data-track-channel="phone"
+              data-track-placement="footer"
+              class="text-white/80 hover:text-white no-underline"
+            >
+              Tel. {SITE.contact.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${SITE.contact.email}`}
+              data-track-event="contact_intent"
+              data-track-channel="email"
+              data-track-placement="footer"
+              class="text-white/80 hover:text-white no-underline"
+            >
+              {SITE.contact.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent('Hola DISE Industrial, quiero solicitar una cotización.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-event="contact_intent"
+              data-track-channel="whatsapp"
+              data-track-placement="footer"
+              class="text-white/80 hover:text-white no-underline"
+            >
+              WhatsApp directo →
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col md:flex-row justify-between gap-3 text-[11.5px] text-white/50">
+      <p>© {new Date().getFullYear()} {SITE.name}. Todos los derechos reservados.</p>
+      <p class="max-w-xl md:text-right">{SITE.disclaimers.general}</p>
+    </div>
+  </div>
+</footer>

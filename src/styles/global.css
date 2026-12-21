@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0c1b2a;
+  --color-navy-900: #13263a;
+  --color-navy-800: #1c3550;
+  --color-steel-600: #5e7b98;
+  --color-steel-400: #6f90b0;
+  --color-paper: #f6f8fa;
+  --color-rule: #d5dee7;
+  --color-muted: #516578;
+
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-navy-900);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Top hairline scroll progress bar */
+.scroll-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-steel-400);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 100;
+}
+
+/* Native CSS Scroll-Driven Animations with graceful fallback */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-line {
+      animation: dise-progress-scale linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .intro-stage {
+      view-timeline-name: --dise-intro;
+      view-timeline-axis: block;
+    }
+
+    .logo-stage {
+      animation: dise-logo-shift linear both;
+      animation-timeline: --dise-intro;
+      animation-range: contain 0% contain 60%;
+    }
+
+    .value-stage {
+      animation: dise-value-enter linear both;
+      animation-timeline: --dise-intro;
+      animation-range: contain 30% contain 74%;
+    }
+
+    .scroll-hint {
+      animation: dise-hint-fade linear both;
+      animation-timeline: --dise-intro;
+      animation-range: contain 0% contain 25%;
+    }
+
+    .row-reveal {
+      animation: dise-row-up linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 24%;
+    }
+  }
+}
+
+@keyframes dise-progress-scale {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes dise-logo-shift {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-31%, -35%) scale(0.28);
+    opacity: 0.9;
+  }
+}
+
+@keyframes dise-value-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dise-hint-fade {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
+@keyframes dise-row-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-stage {
+    height: auto !important;
+  }
+  .intro-sticky {
+    position: static !important;
+    height: auto !important;
+    padding-bottom: 4rem;
+  }
+  .logo-stage {
+    position: static !important;
+    padding: 2rem 2.5rem 0.5rem !important;
+    justify-items: start !important;
+  }
+  .logo-svg {
+    width: 210px !important;
+  }
+  .value-stage {
+    opacity: 1 !important;
+    transform: none !important;
+    padding-top: 1.5rem !important;
+  }
+}
