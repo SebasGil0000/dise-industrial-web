@@ -19,15 +19,19 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
-const orgSchema = {
+const orgSchema: Record<string, string> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: SITE.name,
   url: SITE.url,
-  email: SITE.contact.email,
-  telephone: '+52-722-722-2581',
   description: SITE.description,
 };
+if (SITE.contact.showDirectChannels && SITE.contact.email) {
+  orgSchema.email = SITE.contact.email;
+}
+if (SITE.contact.showDirectChannels && SITE.contact.phoneE164) {
+  orgSchema.telephone = SITE.contact.phoneE164;
+}
 ---
 
 <!doctype html>

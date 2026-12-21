@@ -39,14 +39,10 @@ const { title, description, campaignSlug, serviceCategory } = Astro.props;
           DISE<span class="font-medium text-steel-400 ml-1">Industrial</span>
         </a>
         <a
-          href={`tel:${SITE.contact.phoneE164}`}
-          data-track-event="contact_intent"
-          data-track-channel="phone"
-          data-track-placement="campaign_header"
-          data-track-service={serviceCategory}
-          class="font-mono text-xs text-white/85 hover:text-white no-underline"
+          href="#contacto"
+          class="font-mono text-xs text-white/85 hover:text-white no-underline border border-white/30 rounded-[2px] px-3 py-1.5"
         >
-          Tel. {SITE.contact.phoneDisplay}
+          Solicitar cotización
         </a>
       </div>
     </header>

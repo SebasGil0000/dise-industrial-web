@@ -1,5 +1,6 @@
 export interface ContactDraft {
   name: string;
+  company?: string;
   email?: string;
   service: string;
   location?: string;
@@ -8,13 +9,22 @@ export interface ContactDraft {
   page?: string;
 }
 
+export function formatContactIdentity(name: string, company?: string): string {
+  const cleanName = name.trim();
+  const cleanCompany = (company || '').trim();
+  return cleanCompany ? `${cleanName} — ${cleanCompany}` : cleanName;
+}
+
 export function buildWhatsAppMessage(draft: ContactDraft): string {
   const lines = [
     'Hola DISE Industrial, solicito información o cotización.',
-    `Nombre/empresa: ${draft.name.trim()}`,
-    `Servicio: ${draft.service.trim()}`,
-    `Necesidad: ${draft.details.trim()}`,
+    `Nombre: ${draft.name.trim()}`,
   ];
+  if (draft.company && draft.company.trim()) {
+    lines.push(`Empresa: ${draft.company.trim()}`);
+  }
+  lines.push(`Servicio: ${draft.service.trim()}`);
+  lines.push(`Necesidad: ${draft.details.trim()}`);
   if (draft.location && draft.location.trim()) {
     lines.push(`Ubicación: ${draft.location.trim()}`);
   }
@@ -63,7 +73,8 @@ export async function submitContactForm(
         'X-DISE-Token': tokenData.token,
       },
       body: JSON.stringify({
-        name: draft.name.trim(),
+        name: formatContactIdentity(draft.name, draft.company),
+        company: (draft.company || '').trim(),
         email: (draft.email || '').trim(),
         service: draft.service.trim(),
         location: (draft.location || '').trim(),
@@ -89,7 +100,7 @@ export async function submitContactForm(
     return {
       ok: true,
       message:
-        'Tu solicitud se envió al servidor de correo de DISE Industrial. Gracias por contactarnos.',
+        'Tu solicitud se envió correctamente a DISE Industrial. Gracias por contactarnos.',
     };
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
@@ -98,7 +109,7 @@ export async function submitContactForm(
     return {
       ok: false,
       code: diagnosticCode,
-      message: `No pudimos confirmar el envío (código ${diagnosticCode}). Tus datos siguen aquí; puedes continuar por WhatsApp o escribir a atencionaclientes@diseindustrial.com.`,
+      message: `No pudimos confirmar el envío en este momento (código ${diagnosticCode}). Tus datos siguen aquí; intenta nuevamente en unos segundos.`,
     };
   } finally {
     clearTimeout(timer);

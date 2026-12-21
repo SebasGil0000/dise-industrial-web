@@ -9,10 +9,12 @@ export const SITE = {
   description:
     'Consultoría en cumplimiento normativo STPS, estudios de laboratorio industrial, gestión ambiental, capacitación especializada y protección civil.',
   contact: {
-    phoneDisplay: '722 722 2581',
-    phoneE164: '+527227222581',
-    whatsappDigits: '527227222581',
-    email: 'atencionaclientes@diseindustrial.com',
+    // Hidden across the UI until final official phone, email, and WhatsApp are confirmed
+    showDirectChannels: false,
+    phoneDisplay: '',
+    phoneE164: '',
+    whatsappDigits: '',
+    email: '',
     formEndpoint: '/contacto.php',
   },
   tracking: {

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DiseLogo from '../components/DiseLogo.astro';
+import FaqSection from '../components/FaqSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { ACTIVE_SERVICES } from '../data/services';
+import { GENERAL_FAQS } from '../data/faqs';
 ---
 
 <BaseLayout
@@ -111,7 +113,10 @@ import { ACTIVE_SERVICES } from '../data/services';
     </div>
   </section>
 
-  <!-- ACT 4: Reusable Contact Closer -->
+  <!-- ACT 4: General FAQs -->
+  <FaqSection items={GENERAL_FAQS} />
+
+  <!-- ACT 5: Reusable Contact Closer -->
   <ContactSection pageKey="inicio" />
 </BaseLayout>
 

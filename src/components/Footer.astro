@@ -33,45 +33,17 @@ import { SITE } from '../config/site';
 
       <div>
         <h2 class="font-mono text-[11px] tracking-[0.12em] uppercase text-steel-400 mb-3">
-          Contacto comercial
+          Cotizaciones
         </h2>
-        <ul class="space-y-2 text-xs list-none">
-          <li>
-            <a
-              href={`tel:${SITE.contact.phoneE164}`}
-              data-track-event="contact_intent"
-              data-track-channel="phone"
-              data-track-placement="footer"
-              class="text-white/80 hover:text-white no-underline"
-            >
-              Tel. {SITE.contact.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <a
-              href={`mailto:${SITE.contact.email}`}
-              data-track-event="contact_intent"
-              data-track-channel="email"
-              data-track-placement="footer"
-              class="text-white/80 hover:text-white no-underline"
-            >
-              {SITE.contact.email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={`https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent('Hola DISE Industrial, quiero solicitar una cotización.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-event="contact_intent"
-              data-track-channel="whatsapp"
-              data-track-placement="footer"
-              class="text-white/80 hover:text-white no-underline"
-            >
-              WhatsApp directo →
-            </a>
-          </li>
-        </ul>
+        <p class="text-xs text-white/65 leading-relaxed mb-4">
+          Solicita un diagnóstico o cotización técnica desde nuestro formulario comercial.
+        </p>
+        <a
+          href="/contacto/"
+          class="inline-flex items-center text-xs font-semibold text-white border border-white/30 rounded-[2px] px-4 py-2 no-underline hover:bg-steel-600 hover:border-steel-600 transition-colors"
+        >
+          Ir al formulario →
+        </a>
       </div>
     </div>
 

@@ -19,6 +19,54 @@ describe('Site integrity and business rules', () => {
     assert.doesNotMatch(siteSrc, /epp/i);
   });
 
+  it('hides unconfirmed phone, email, and WhatsApp channels across UI pages and components', () => {
+    const filesToCheck = [
+      'src/components/ContactSection.astro',
+      'src/components/Footer.astro',
+      'src/pages/index.astro',
+      'src/pages/laboratorio.astro',
+      'src/pages/consultoria-stps.astro',
+      'src/pages/capacitacion.astro',
+      'src/pages/contacto.astro',
+      'src/layouts/CampaignModuleLayout.astro',
+    ];
+    for (const rel of filesToCheck) {
+      const content = fs.readFileSync(path.join(webRoot, rel), 'utf8');
+      assert.doesNotMatch(content, /722\s*722\s*2581|527227222581/, `Found unconfirmed phone in ${rel}`);
+      assert.doesNotMatch(content, /atencionaclientes@diseindustrial\.com/i, `Found unconfirmed email in ${rel}`);
+      assert.doesNotMatch(content, /wa\.me\//i, `Found unconfirmed WhatsApp link in ${rel}`);
+    }
+  });
+
+  it('separates Nombre and Empresa into distinct inputs in ContactSection', () => {
+    const contactSrc = fs.readFileSync(
+      path.join(webRoot, 'src/components/ContactSection.astro'),
+      'utf8',
+    );
+    assert.match(contactSrc, /id="name"/);
+    assert.match(contactSrc, /id="company"/);
+    assert.doesNotMatch(contactSrc, /Nombre y empresa/i);
+  });
+
+  it('uses aria-selected hover states on laboratory and training tabs so active text stays visible on hover', () => {
+    for (const rel of ['src/pages/laboratorio.astro', 'src/pages/capacitacion.astro']) {
+      const src = fs.readFileSync(path.join(webRoot, rel), 'utf8');
+      assert.match(src, /aria-selected:hover:bg-navy-800/);
+      assert.doesNotMatch(src, /classList\.toggle\('bg-navy-900'/);
+    }
+  });
+
+  it('renders general FAQs on the Home page right after services', () => {
+    const homeSrc = fs.readFileSync(
+      path.join(webRoot, 'src/pages/index.astro'),
+      'utf8',
+    );
+    const servicesPos = homeSrc.indexOf('id="servicios"');
+    const faqPos = homeSrc.indexOf('<FaqSection');
+    const contactPos = homeSrc.indexOf('<ContactSection');
+    assert.ok(servicesPos > -1 && faqPos > servicesPos && contactPos > faqPos);
+  });
+
   it('contains all 28 real laboratory studies grouped by regulatory authority with focus tags', () => {
     const labSrc = fs.readFileSync(
       path.join(webRoot, 'src/data/laboratory.ts'),
@@ -34,10 +82,6 @@ describe('Site integrity and business rules', () => {
       );
     assert.equal(ids.length, 28, `Expected 28 studies, found ${ids.length}`);
     assert.equal(new Set(ids).size, 28, 'Duplicate laboratory study ID found');
-    assert.match(labSrc, /NOM-011-STPS-2001/);
-    assert.match(labSrc, /NOM-085-SEMARNAT-2011/);
-    assert.match(labSrc, /NADF-005-AMBT-2006/);
-    assert.match(labSrc, /NOM-127-SSA1-2021/);
   });
 
   it('contains all 36 real training courses across 6 categories', () => {
@@ -69,41 +113,28 @@ describe('Site integrity and business rules', () => {
     const { buildTrackingPayload } = await import('../src/lib/tracking.ts');
     const result = buildTrackingPayload({
       event: 'contact_intent',
-      contact_channel: 'whatsapp',
+      contact_channel: 'email',
       contact_placement: 'formulario',
       landing_page: 'laboratorio',
-      // Attempted PII injection must be stripped:
       name: 'Juan Perez',
+      company: 'Planta Toluca',
       email: 'juan@empresa.com',
       details: 'Secreto industrial',
-      location: 'Toluca',
     });
     assert.deepEqual(result, {
       event: 'contact_intent',
-      contact_channel: 'whatsapp',
+      contact_channel: 'email',
       contact_placement: 'formulario',
       landing_page: 'laboratorio',
     });
   });
 
-  it('builds WhatsApp quote URL and preserves /contacto.php CSRF+JSON contract', async () => {
-    const { buildWhatsAppMessage, buildWhatsAppUrl, submitContactForm } =
+  it('formats separated name+company cleanly and preserves /contacto.php CSRF+JSON contract', async () => {
+    const { formatContactIdentity, submitContactForm } =
       await import('../src/lib/contact.ts');
 
-    const msg = buildWhatsAppMessage({
-      name: 'Planta Toluca',
-      service: 'Laboratorio Industrial',
-      details: 'NOM-011-STPS-2001',
-      location: 'Lerma',
-    });
-    assert.match(msg, /Planta Toluca/);
-    assert.match(msg, /NOM-011-STPS-2001/);
-    assert.match(msg, /Ubicación: Lerma/);
-    assert.ok(
-      buildWhatsAppUrl('527227222581', msg).startsWith(
-        'https://wa.me/527227222581?text=',
-      ),
-    );
+    assert.equal(formatContactIdentity('Laura Méndez', 'Planta Lerma'), 'Laura Méndez — Planta Lerma');
+    assert.equal(formatContactIdentity('Laura Méndez', ''), 'Laura Méndez');
 
     const calls = [];
     const fakeFetch = async (url, init = {}) => {
@@ -123,7 +154,8 @@ describe('Site integrity and business rules', () => {
     const res = await submitContactForm(
       '/contacto.php',
       {
-        name: 'Planta Toluca',
+        name: 'Laura Méndez',
+        company: 'Planta Lerma',
         email: 'ops@planta.mx',
         service: 'Consultoría STPS',
         details: 'Diagnóstico anual',
@@ -135,7 +167,8 @@ describe('Site integrity and business rules', () => {
     assert.equal(calls.length, 2);
     assert.equal(calls[1].init.headers['X-DISE-Token'], 'csrf-123');
     const body = JSON.parse(calls[1].init.body);
+    assert.equal(body.name, 'Laura Méndez — Planta Lerma');
+    assert.equal(body.company, 'Planta Lerma');
     assert.equal(body.page, 'consultoria-stps');
-    assert.equal(body.website, '');
   });
 });

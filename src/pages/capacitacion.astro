@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { SITE } from '../config/site';
 import { TRAINING_CATEGORIES } from '../data/training';
 
 const totalCourses = TRAINING_CATEGORIES.reduce((acc, c) => acc + c.courses.length, 0);
@@ -28,17 +27,7 @@ const totalCourses = TRAINING_CATEGORIES.reduce((acc, c) => acc + c.courses.leng
           href="#contacto"
           class="inline-flex items-center px-5 py-3 rounded-[2px] bg-white text-navy-950 text-xs font-semibold no-underline hover:bg-steel-400 hover:text-white transition-colors"
         >
-          Solicitar programa de capacitación
-        </a>
-        <a
-          href={`tel:${SITE.contact.phoneE164}`}
-          data-track-event="contact_intent"
-          data-track-channel="phone"
-          data-track-placement="training_hero"
-          data-track-service="Capacitación"
-          class="inline-flex items-center px-5 py-3 rounded-[2px] border border-white/35 text-white text-xs font-semibold no-underline hover:border-white hover:bg-white/5 transition-colors"
-        >
-          Llamar: {SITE.contact.phoneDisplay}
+          Solicitar programa de capacitación →
         </a>
       </div>
     </div>
@@ -69,12 +58,7 @@ const totalCourses = TRAINING_CATEGORIES.reduce((acc, c) => acc + c.courses.leng
               role="tab"
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-category={cat.id}
-              class:list={[
-                'course-tab px-4 py-2.5 text-xs font-semibold border rounded-[2px] cursor-pointer transition-colors',
-                idx === 0
-                  ? 'bg-navy-900 border-navy-900 text-white'
-                  : 'bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white',
-              ]}
+              class="course-tab px-4 py-2.5 text-xs font-semibold border rounded-[2px] cursor-pointer transition-colors bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white aria-selected:bg-navy-900 aria-selected:border-navy-900 aria-selected:text-white aria-selected:hover:bg-navy-800 aria-selected:hover:border-navy-800"
             >
               {cat.label}
             </button>
@@ -131,16 +115,7 @@ const totalCourses = TRAINING_CATEGORIES.reduce((acc, c) => acc + c.courses.leng
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.category;
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute('aria-selected', String(active));
-        t.classList.toggle('bg-navy-900', active);
-        t.classList.toggle('border-navy-900', active);
-        t.classList.toggle('text-white', active);
-        t.classList.toggle('bg-paper', !active);
-        t.classList.toggle('border-rule', !active);
-        t.classList.toggle('text-navy-900', !active);
-      });
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       panels.forEach((p) => {
         p.classList.toggle('hidden', p.dataset.panel !== target);
       });

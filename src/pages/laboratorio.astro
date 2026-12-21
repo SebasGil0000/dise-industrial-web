@@ -3,10 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { SITE } from '../config/site';
 import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
-
-const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent(
-  'Hola DISE Industrial, tengo un requerimiento o acta de inspección y necesito orientación sobre qué estudios de laboratorio me aplican.',
-)}`;
 ---
 
 <BaseLayout
@@ -30,20 +26,10 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
         Evaluaciones técnicas de ambiente laboral, emisiones a la atmósfera, agua y residuos para cumplimiento federal y local.
       </p>
 
-      <div class="pt-5 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="pt-5 border-t border-white/15">
         <p class="text-xs text-white/70 max-w-3xl leading-relaxed">
           {SITE.disclaimers.accreditation}
         </p>
-        <a
-          href={`tel:${SITE.contact.phoneE164}`}
-          data-track-event="contact_intent"
-          data-track-channel="phone"
-          data-track-placement="lab_header"
-          data-track-service="Laboratorio Industrial"
-          class="shrink-0 font-mono text-xs font-semibold text-white border border-white/30 rounded-[2px] px-4 py-2.5 no-underline hover:bg-steel-600 hover:border-steel-600 transition-colors"
-        >
-          Llamar: {SITE.contact.phoneDisplay}
-        </a>
       </div>
     </div>
   </section>
@@ -73,20 +59,10 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
               role="tab"
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-auth={tab.id}
-              class:list={[
-                'lab-tab flex flex-col items-start gap-0.5 px-4 py-2.5 border rounded-[2px] text-left cursor-pointer transition-colors',
-                idx === 0
-                  ? 'bg-navy-900 border-navy-900 text-white'
-                  : 'bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white',
-              ]}
+              class="lab-tab group flex flex-col items-start gap-0.5 px-4 py-2.5 border rounded-[2px] text-left cursor-pointer transition-colors bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white aria-selected:bg-navy-900 aria-selected:border-navy-900 aria-selected:text-white aria-selected:hover:bg-navy-800 aria-selected:hover:border-navy-800"
             >
               <strong class="text-[13px] font-bold">{tab.label}</strong>
-              <span
-                class:list={[
-                  'text-[11px]',
-                  idx === 0 ? 'text-white/75' : 'text-muted',
-                ]}
-              >
+              <span class="text-[11px] text-muted group-aria-selected:text-white/75">
                 {tab.subtitle}
               </span>
             </button>
@@ -135,7 +111,7 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
       </div>
 
       <p id="labEmpty" class="hidden py-8 px-3 text-sm text-muted border-b border-rule">
-        No encontramos coincidencias exactas. Usa el bloque de abajo para enviarnos tu acta o listado y te confirmamos el alcance.
+        No encontramos coincidencias exactas. Usa el bloque de abajo para indicarnos tu requerimiento y te confirmamos el alcance.
       </p>
 
       <!-- BLOCK 3: PROCESS ESCAPE HATCH -->
@@ -145,34 +121,23 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
             ¿Tienes un requerimiento de inspección y no sabes qué estudios te aplican?
           </h2>
           <p class="text-sm text-muted leading-relaxed">
-            Envíanos tu acta, oficio o listado y te indicamos el alcance exacto que requiere tu planta.
+            Compártenos tu acta, oficio o listado y te indicamos el alcance exacto que requiere tu planta.
           </p>
         </div>
         <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-          <a
-            href={rescueWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-event="contact_intent"
-            data-track-channel="whatsapp"
-            data-track-placement="lab_escape_hatch"
-            data-track-service="Laboratorio Industrial"
-            class="inline-flex items-center justify-center px-4 py-3 rounded-[2px] bg-navy-900 text-white text-xs font-semibold no-underline hover:bg-steel-600 transition-colors"
+          <button
+            id="escapeHatchBtn"
+            type="button"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-[2px] bg-navy-900 text-white text-xs font-semibold hover:bg-steel-600 transition-colors cursor-pointer"
           >
-            Enviar por WhatsApp ↗
-          </a>
-          <a
-            href="#contacto"
-            class="inline-flex items-center justify-center px-4 py-3 rounded-[2px] border border-navy-900 bg-white text-navy-900 text-xs font-semibold no-underline hover:bg-paper transition-colors"
-          >
-            Enviar por formulario
-          </a>
+            Solicitar orientación técnica →
+          </button>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Reusable Contact Section (receives selected studies when user clicks "Ir al formulario") -->
+  <!-- Reusable Contact Section (receives selected studies when user clicks "Cotizar seleccionados") -->
   <ContactSection
     heading="Solicita tu cotización de laboratorio"
     subtitle="Indícanos normas aplicables, ubicación de tu planta, procesos y número de puntos de evaluación."
@@ -184,7 +149,6 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
   <aside
     id="selectionTray"
     aria-live="polite"
-    data-whatsapp={SITE.contact.whatsappDigits}
     class="fixed bottom-0 inset-x-0 z-50 bg-navy-950 text-white border-t border-white/20 translate-y-full transition-transform duration-200"
   >
     <div class="max-w-[1120px] mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
@@ -203,26 +167,16 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
         <button
           id="trayToForm"
           type="button"
-          class="px-4 py-2 text-xs font-semibold text-white border border-white/40 rounded-[2px] hover:bg-white/10 cursor-pointer"
+          class="px-4 py-2 text-xs font-semibold bg-white text-navy-950 rounded-[2px] hover:bg-steel-400 hover:text-white transition-colors cursor-pointer"
         >
-          Pasar al formulario
+          Cotizar seleccionados →
         </button>
-        <a
-          id="trayWhatsApp"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-4 py-2 text-xs font-semibold bg-white text-navy-950 rounded-[2px] no-underline hover:bg-steel-400 hover:text-white transition-colors"
-        >
-          Cotizar en WhatsApp ↗
-        </a>
       </div>
     </div>
   </aside>
 </BaseLayout>
 
 <script>
-  import { buildWhatsAppUrl } from '../lib/contact';
   import { trackEvent } from '../lib/tracking';
 
   const searchInput = document.getElementById('labSearch') as HTMLInputElement | null;
@@ -236,7 +190,7 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
   const trayCodes = document.getElementById('trayCodes');
   const trayClear = document.getElementById('trayClear');
   const trayToForm = document.getElementById('trayToForm');
-  const trayWhatsApp = document.getElementById('trayWhatsApp') as HTMLAnchorElement | null;
+  const escapeHatchBtn = document.getElementById('escapeHatchBtn');
 
   let currentAuth = 'ALL';
   const selected = new Map<string, { code: string; name: string }>();
@@ -262,7 +216,7 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
   };
 
   const syncTray = () => {
-    if (!tray || !trayCount || !trayCodes || !trayWhatsApp) return;
+    if (!tray || !trayCount || !trayCodes) return;
     const list = Array.from(selected.values());
     const hasItems = list.length > 0;
     tray.classList.toggle('translate-y-full', !hasItems);
@@ -271,32 +225,12 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
     trayCount.textContent =
       list.length === 1 ? '1 estudio seleccionado' : `${list.length} estudios seleccionados`;
     trayCodes.textContent = list.map((item) => item.code).join(' · ');
-
-    const waDigits = tray.dataset.whatsapp || '527227222581';
-    const msg = `Hola DISE Industrial, solicito cotización de los siguientes estudios de laboratorio:\n${list
-      .map((item) => `- ${item.code}: ${item.name}`)
-      .join('\n')}`;
-    trayWhatsApp.href = buildWhatsAppUrl(waDigits, msg);
   };
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       currentAuth = tab.dataset.auth || 'ALL';
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute('aria-selected', String(active));
-        t.classList.toggle('bg-navy-900', active);
-        t.classList.toggle('border-navy-900', active);
-        t.classList.toggle('text-white', active);
-        t.classList.toggle('bg-paper', !active);
-        t.classList.toggle('border-rule', !active);
-        t.classList.toggle('text-navy-900', !active);
-        const sub = t.querySelector('span');
-        if (sub) {
-          sub.classList.toggle('text-white/75', active);
-          sub.classList.toggle('text-muted', !active);
-        }
-      });
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
       applyFilter();
     });
   });
@@ -332,26 +266,22 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
     syncTray();
   });
 
-  trayWhatsApp?.addEventListener('click', () => {
-    trackEvent({
-      event: 'lab_selection_quote',
-      contact_channel: 'whatsapp',
-      contact_placement: 'lab_selection_tray',
-      service_category: 'Laboratorio Industrial',
-      landing_page: 'laboratorio',
-      selected_count: selected.size,
-    });
-  });
-
-  trayToForm?.addEventListener('click', () => {
+  const scrollToFormWithText = (text: string) => {
     const details = document.getElementById('details') as HTMLTextAreaElement | null;
     const service = document.getElementById('service') as HTMLSelectElement | null;
-    const list = Array.from(selected.values());
     if (service) service.value = 'Estudios de laboratorio y ambiente laboral';
-    if (details && list.length) {
-      details.value = `Solicito cotización de los siguientes estudios de laboratorio:\n${list
-        .map((item) => `- ${item.code}: ${item.name}`)
-        .join('\n')}`;
+    if (details) details.value = text;
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  trayToForm?.addEventListener('click', () => {
+    const list = Array.from(selected.values());
+    if (list.length) {
+      scrollToFormWithText(
+        `Solicito cotización de los siguientes estudios de laboratorio:\n${list
+          .map((item) => `- ${item.code}: ${item.name}`)
+          .join('\n')}`,
+      );
     }
     trackEvent({
       event: 'lab_selection_quote',
@@ -361,6 +291,18 @@ const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeU
       landing_page: 'laboratorio',
       selected_count: selected.size,
     });
-    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  escapeHatchBtn?.addEventListener('click', () => {
+    scrollToFormWithText(
+      'Tengo un requerimiento o acta de inspección y necesito orientación sobre qué estudios de laboratorio nos aplican.',
+    );
+    trackEvent({
+      event: 'contact_intent',
+      contact_channel: 'email',
+      contact_placement: 'lab_escape_hatch',
+      service_category: 'Laboratorio Industrial',
+      landing_page: 'laboratorio',
+    });
   });
 </script>

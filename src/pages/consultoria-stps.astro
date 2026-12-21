@@ -1,18 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { SITE } from '../config/site';
+import FaqSection from '../components/FaqSection.astro';
 import {
   STPS_COVERAGE,
   STPS_DELIVERABLES,
   STPS_DISCLAIMER,
-  STPS_FAQS,
   STPS_PILLARS,
 } from '../data/stps';
-
-const waUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent(
-  'Hola DISE Industrial, solicito información sobre Consultoría STPS y Seguridad e Higiene.',
-)}`;
+import { GENERAL_FAQS } from '../data/faqs';
 ---
 
 <BaseLayout
@@ -39,19 +35,7 @@ const waUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComp
           href="#contacto"
           class="inline-flex items-center px-5 py-3 rounded-[2px] bg-white text-navy-950 text-xs font-semibold no-underline hover:bg-steel-400 hover:text-white transition-colors"
         >
-          Solicitar propuesta
-        </a>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-event="contact_intent"
-          data-track-channel="whatsapp"
-          data-track-placement="stps_hero"
-          data-track-service="Consultoría STPS"
-          class="inline-flex items-center px-5 py-3 rounded-[2px] border border-white/35 text-white text-xs font-semibold no-underline hover:border-white hover:bg-white/5 transition-colors"
-        >
-          Cotizar por WhatsApp ↗
+          Solicitar propuesta →
         </a>
       </div>
     </div>
@@ -114,35 +98,7 @@ const waUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComp
     </div>
   </section>
 
-  <!-- FAQs -->
-  <section class="py-16 md:py-20 px-6 md:px-8 bg-white">
-    <div class="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-4">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-3">
-          Preguntas frecuentes
-        </h2>
-        <p class="text-sm text-muted">
-          Puntos clave antes de solicitar tu diagnóstico o propuesta técnica.
-        </p>
-      </div>
-
-      <div class="lg:col-span-8 border-t border-navy-900">
-        {
-          STPS_FAQS.map((faq) => (
-            <details class="group border-b border-rule py-5">
-              <summary class="flex items-center justify-between gap-4 font-semibold text-sm md:text-[15px] text-navy-900 cursor-pointer list-none">
-                <span>{faq.question}</span>
-                <span class="font-mono text-steel-600 shrink-0 group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <p class="text-sm text-muted leading-relaxed pt-3 pr-8">
-                {faq.answer}
-              </p>
-            </details>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <FaqSection items={GENERAL_FAQS} bgClass="bg-white" />
 
   <ContactSection
     heading="Solicita tu propuesta STPS"
