@@ -56,15 +56,20 @@ describe('Site integrity and business rules', () => {
     }
   });
 
-  it('renders general FAQs on the Home page right after services', () => {
+  it('renders general FAQs on the Home page right after services and avoids duplicating them on STPS', () => {
     const homeSrc = fs.readFileSync(
       path.join(webRoot, 'src/pages/index.astro'),
+      'utf8',
+    );
+    const stpsSrc = fs.readFileSync(
+      path.join(webRoot, 'src/pages/consultoria-stps.astro'),
       'utf8',
     );
     const servicesPos = homeSrc.indexOf('id="servicios"');
     const faqPos = homeSrc.indexOf('<FaqSection');
     const contactPos = homeSrc.indexOf('<ContactSection');
     assert.ok(servicesPos > -1 && faqPos > servicesPos && contactPos > faqPos);
+    assert.doesNotMatch(stpsSrc, /FaqSection/);
   });
 
   it('contains all 28 real laboratory studies grouped by regulatory authority with focus tags', () => {

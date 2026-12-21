@@ -1,14 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
-import FaqSection from '../components/FaqSection.astro';
 import {
   STPS_COVERAGE,
   STPS_DELIVERABLES,
   STPS_DISCLAIMER,
   STPS_PILLARS,
 } from '../data/stps';
-import { GENERAL_FAQS } from '../data/faqs';
 ---
 
 <BaseLayout
@@ -97,8 +95,6 @@ import { GENERAL_FAQS } from '../data/faqs';
       </p>
     </div>
   </section>
-
-  <FaqSection items={GENERAL_FAQS} bgClass="bg-white" />
 
   <ContactSection
     heading="Solicita tu propuesta STPS"
