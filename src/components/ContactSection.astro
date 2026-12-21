@@ -1,0 +1,256 @@
+---
+import { SITE } from '../config/site';
+import { CONTACT_SERVICE_OPTIONS } from '../data/services';
+
+interface Props {
+  id?: string;
+  heading?: string;
+  subtitle?: string;
+  defaultService?: string;
+  pageKey?: string;
+}
+
+const {
+  id = 'contacto',
+  heading = '¿Tienes una inspección o proyecto en puerta?',
+  subtitle = 'Describe brevemente tu necesidad. Puedes enviar tu solicitud por WhatsApp o correo desde este formulario, sin crear una cuenta.',
+  defaultService = '',
+  pageKey = 'inicio',
+} = Astro.props;
+---
+
+<section id={id} class="bg-navy-900 text-white py-20 md:py-24 px-6 md:px-8 border-t border-navy-950">
+  <div class="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-5">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-[-0.02em] leading-tight mb-4">
+        {heading}
+      </h2>
+      <p class="text-sm md:text-[15px] text-white/75 leading-relaxed mb-8">
+        {subtitle}
+      </p>
+
+      <div class="border-t border-white/15 pt-6 space-y-3 text-sm">
+        <a
+          href={`tel:${SITE.contact.phoneE164}`}
+          data-track-event="contact_intent"
+          data-track-channel="phone"
+          data-track-placement="contact_section"
+          class="flex items-center justify-between py-2 border-b border-white/10 text-white/85 hover:text-white no-underline"
+        >
+          <span class="font-mono text-xs uppercase tracking-[0.08em] text-steel-400">Teléfono</span>
+          <span class="font-semibold">{SITE.contact.phoneDisplay}</span>
+        </a>
+        <a
+          href={`mailto:${SITE.contact.email}`}
+          data-track-event="contact_intent"
+          data-track-channel="email"
+          data-track-placement="contact_section"
+          class="flex items-center justify-between py-2 border-b border-white/10 text-white/85 hover:text-white no-underline gap-4"
+        >
+          <span class="font-mono text-xs uppercase tracking-[0.08em] text-steel-400">Correo</span>
+          <span class="font-semibold break-all text-right">{SITE.contact.email}</span>
+        </a>
+        <a
+          href={`https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent('Hola DISE Industrial, quiero solicitar una cotización.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event="contact_intent"
+          data-track-channel="whatsapp"
+          data-track-placement="contact_section_direct"
+          class="flex items-center justify-between py-2 text-white/85 hover:text-white no-underline"
+        >
+          <span class="font-mono text-xs uppercase tracking-[0.08em] text-steel-400">WhatsApp</span>
+          <span class="font-semibold">Abrir chat directo →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bg-navy-950 border border-white/15 rounded-[2px] p-6 md:p-8">
+      <form
+        id="leadForm"
+        class="space-y-4"
+        data-endpoint={SITE.contact.formEndpoint}
+        data-whatsapp={SITE.contact.whatsappDigits}
+        data-page={pageKey}
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="name" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-steel-400 mb-1.5">
+              Nombre y empresa *
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="Ej. Ing. Laura Méndez · Planta Lerma"
+              class="w-full px-3.5 py-2.5 bg-navy-900 border border-white/20 rounded-[2px] text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-steel-400"
+            />
+          </div>
+
+          <div>
+            <label for="reply_email" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-steel-400 mb-1.5">
+              Correo de respuesta
+            </label>
+            <input
+              id="reply_email"
+              name="reply_email"
+              type="email"
+              placeholder="correo@empresa.com (requerido para envío por correo)"
+              class="w-full px-3.5 py-2.5 bg-navy-900 border border-white/20 rounded-[2px] text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-steel-400"
+            />
+          </div>
+        </div>
+
+        {/* Honeypot field matching /contacto.php contract */}
+        <div class="sr-only" aria-hidden="true">
+          <label for="website">Dejar vacío</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="service" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-steel-400 mb-1.5">
+              Servicio de interés *
+            </label>
+            <select
+              id="service"
+              name="service"
+              required
+              class="w-full px-3.5 py-2.5 bg-navy-900 border border-white/20 rounded-[2px] text-sm text-white focus:outline-none focus:border-steel-400"
+            >
+              <option value="" selected={!defaultService}>Selecciona un servicio</option>
+              {
+                CONTACT_SERVICE_OPTIONS.map((opt) => (
+                  <option value={opt} selected={defaultService === opt}>
+                    {opt}
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="location" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-steel-400 mb-1.5">
+              Ciudad y estado (opcional)
+            </label>
+            <input
+              id="location"
+              name="location"
+              type="text"
+              placeholder="Ej. Toluca, Estado de México"
+              class="w-full px-3.5 py-2.5 bg-navy-900 border border-white/20 rounded-[2px] text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-steel-400"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="details" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-steel-400 mb-1.5">
+            Describe tu necesidad *
+          </label>
+          <textarea
+            id="details"
+            name="details"
+            rows="4"
+            required
+            placeholder="Indícanos norma, dependencia, número aproximado de puntos o tipo de asesoría..."
+            class="w-full px-3.5 py-2.5 bg-navy-900 border border-white/20 rounded-[2px] text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-steel-400 resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center px-5 py-3 bg-white text-navy-950 font-semibold text-xs sm:text-[13px] rounded-[2px] hover:bg-steel-400 hover:text-white transition-colors cursor-pointer"
+          >
+            Continuar en WhatsApp ↗
+          </button>
+          <button
+            id="emailbtn"
+            type="button"
+            class="inline-flex items-center justify-center px-5 py-3 border border-white/35 text-white font-semibold text-xs sm:text-[13px] rounded-[2px] hover:border-white hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            Enviar solicitud por correo
+          </button>
+        </div>
+
+        <p id="status" role="status" aria-live="polite" class="text-xs text-steel-400 min-h-[1rem]"></p>
+
+        <p class="text-[11.5px] text-white/50 leading-relaxed">
+          Al enviar por correo, compartes estos datos con DISE Industrial para atender tu solicitud. WhatsApp abre un mensaje que tú revisas antes de enviar. No incluyas información sensible.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { buildWhatsAppMessage, buildWhatsAppUrl, submitContactForm } from '../lib/contact';
+  import { trackEvent } from '../lib/tracking';
+
+  const form = document.getElementById('leadForm') as HTMLFormElement | null;
+  const emailBtn = document.getElementById('emailbtn') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('status');
+
+  if (form && emailBtn && statusEl) {
+    const endpoint = form.dataset.endpoint || '/contacto.php';
+    const waDigits = form.dataset.whatsapp || '527227222581';
+    const page = form.dataset.page || 'inicio';
+
+    const readDraft = () => ({
+      name: (document.getElementById('name') as HTMLInputElement).value.trim(),
+      email: (document.getElementById('reply_email') as HTMLInputElement).value.trim(),
+      service: (document.getElementById('service') as HTMLSelectElement).value.trim(),
+      location: (document.getElementById('location') as HTMLInputElement).value.trim(),
+      details: (document.getElementById('details') as HTMLTextAreaElement).value.trim(),
+      website: (document.getElementById('website') as HTMLInputElement).value.trim(),
+      page,
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const draft = readDraft();
+      const message = buildWhatsAppMessage(draft);
+      trackEvent({
+        event: 'contact_intent',
+        contact_channel: 'whatsapp',
+        contact_placement: 'formulario',
+        service_category: draft.service,
+        landing_page: page,
+      });
+      statusEl.textContent = 'Revisa y envía el mensaje en WhatsApp para completar tu solicitud.';
+      window.open(buildWhatsAppUrl(waDigits, message), '_blank', 'noopener,noreferrer');
+    });
+
+    emailBtn.addEventListener('click', async () => {
+      const emailInput = document.getElementById('reply_email') as HTMLInputElement;
+      emailInput.required = true;
+      const valid = form.reportValidity();
+      emailInput.required = false;
+      if (!valid) return;
+
+      const draft = readDraft();
+      emailBtn.disabled = true;
+      emailBtn.textContent = 'Enviando…';
+      statusEl.textContent = 'Estamos enviando tu solicitud. Espera la confirmación.';
+
+      const result = await submitContactForm(endpoint, draft);
+      statusEl.textContent = result.message;
+
+      if (result.ok) {
+        trackEvent({
+          event: 'lead_smtp_accepted',
+          contact_channel: 'email',
+          contact_placement: 'formulario',
+          service_category: draft.service,
+          landing_page: page,
+        });
+        form.reset();
+      }
+
+      emailBtn.disabled = false;
+      emailBtn.textContent = 'Enviar solicitud por correo';
+    });
+  }
+</script>
