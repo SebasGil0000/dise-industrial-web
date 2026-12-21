@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<BaseLayout
+  title="Contacto Comercial | DISE Industrial"
+  description="Solicita cotización o diagnóstico técnico para estudios de laboratorio, consultoría STPS, gestión ambiental, capacitación o protección civil."
+  pageKey="contacto"
+>
+  <section class="bg-navy-950 text-white pt-28 pb-10 px-6 md:px-8">
+    <div class="max-w-[1240px] mx-auto">
+      <a href="/" class="inline-block text-xs font-medium text-steel-400 hover:text-white no-underline mb-4">
+        ← Volver al inicio
+      </a>
+      <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em]">
+        Contacto comercial
+      </h1>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="¿Qué necesita resolver tu empresa?"
+    subtitle="Envíanos los detalles de tu planta, norma o proyecto. Puedes continuar directo por WhatsApp o enviar tu solicitud por correo."
+    pageKey="contacto"
+  />
+</BaseLayout>

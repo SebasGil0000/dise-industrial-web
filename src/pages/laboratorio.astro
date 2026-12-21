@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SITE } from '../config/site';
+import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
+
+const rescueWaUrl = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent(
+  'Hola DISE Industrial, tengo un requerimiento o acta de inspección y necesito orientación sobre qué estudios de laboratorio me aplican.',
+)}`;
+---
+
+<BaseLayout
+  title="Laboratorio de Ensayos y Pruebas Normativas | DISE Industrial"
+  description="Catálogo de 28 estudios de laboratorio industrial organizados por autoridad reguladora: STPS, SEMARNAT, CDMX/SEDEMA y SSA."
+  pageKey="laboratorio"
+>
+  <!-- BLOCK 1: BRIEF AUTHORITY HEADER -->
+  <section class="bg-navy-950 text-white pt-28 pb-12 px-6 md:px-8 border-b border-navy-900">
+    <div class="max-w-[1120px] mx-auto">
+      <a
+        href="/"
+        class="inline-block text-xs font-medium text-steel-400 hover:text-white no-underline mb-4"
+      >
+        ← Volver al inicio
+      </a>
+      <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em] mb-3">
+        Laboratorio de Ensayos y Pruebas Normativas
+      </h1>
+      <p class="text-[15.5px] md:text-base text-white/78 max-w-3xl mb-7 leading-relaxed">
+        Evaluaciones técnicas de ambiente laboral, emisiones a la atmósfera, agua y residuos para cumplimiento federal y local.
+      </p>
+
+      <div class="pt-5 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <p class="text-xs text-white/70 max-w-3xl leading-relaxed">
+          {SITE.disclaimers.accreditation}
+        </p>
+        <a
+          href={`tel:${SITE.contact.phoneE164}`}
+          data-track-event="contact_intent"
+          data-track-channel="phone"
+          data-track-placement="lab_header"
+          data-track-service="Laboratorio Industrial"
+          class="shrink-0 font-mono text-xs font-semibold text-white border border-white/30 rounded-[2px] px-4 py-2.5 no-underline hover:bg-steel-600 hover:border-steel-600 transition-colors"
+        >
+          Llamar: {SITE.contact.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 2: SEARCH + REGULATORY AUTHORITY TABS + COMPACT SELECTABLE LIST -->
+  <main class="py-12 md:py-14 px-6 md:px-8 bg-white">
+    <div class="max-w-[1120px] mx-auto">
+      <div class="mb-5">
+        <label for="labSearch" class="sr-only">Buscar norma o estudio</label>
+        <input
+          id="labSearch"
+          type="search"
+          placeholder="Busca tu norma o tema en segundos (ej. ruido, NOM-011, agua residual, emisiones, SEDEMA)..."
+          class="w-full px-4 py-3.5 border border-navy-900 rounded-[2px] text-sm text-navy-900 placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-steel-400"
+        />
+      </div>
+
+      <div
+        class="flex flex-wrap gap-2 pb-4 border-b border-rule mb-2"
+        role="tablist"
+        aria-label="Ámbito normativo o autoridad reguladora"
+      >
+        {
+          AUTHORITY_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-auth={tab.id}
+              class:list={[
+                'lab-tab flex flex-col items-start gap-0.5 px-4 py-2.5 border rounded-[2px] text-left cursor-pointer transition-colors',
+                idx === 0
+                  ? 'bg-navy-900 border-navy-900 text-white'
+                  : 'bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white',
+              ]}
+            >
+              <strong class="text-[13px] font-bold">{tab.label}</strong>
+              <span
+                class:list={[
+                  'text-[11px]',
+                  idx === 0 ? 'text-white/75' : 'text-muted',
+                ]}
+              >
+                {tab.subtitle}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-2 py-3 text-xs text-muted">
+        <span id="labCount">Mostrando {LAB_STUDIES.length} de {LAB_STUDIES.length} estudios</span>
+        <span>Marca los estudios que necesitas para cotizarlos juntos</span>
+      </div>
+
+      <div id="labList" class="border-t border-navy-900">
+        {
+          LAB_STUDIES.map((study) => (
+            <label
+              class="lab-row grid grid-cols-[28px_1fr] md:grid-cols-[32px_185px_1fr_140px_125px] gap-2.5 md:gap-4 items-start md:items-center py-4 px-3 border-b border-rule cursor-pointer hover:bg-paper transition-colors select-none"
+              data-id={study.id}
+              data-auth={study.authority}
+              data-code={study.code}
+              data-name={study.name}
+              data-search={`${study.authority} ${study.code} ${study.name} ${study.description} ${study.focus}`.toLowerCase()}
+            >
+              <input
+                type="checkbox"
+                class="lab-check w-[18px] h-[18px] mt-0.5 md:mt-0 accent-navy-900 cursor-pointer"
+              />
+              <span class="font-mono text-xs font-semibold text-navy-900">
+                {study.code}
+              </span>
+              <div class="col-start-2 md:col-start-auto">
+                <strong class="block text-sm font-bold text-navy-900">
+                  {study.name}
+                </strong>
+                <span class="text-xs text-muted">{study.description}</span>
+              </div>
+              <span class="col-start-2 md:col-start-auto font-mono text-[11px] text-steel-600 border border-rule bg-white px-2 py-0.5 rounded-[2px] w-fit">
+                {study.focus}
+              </span>
+              <span class="col-start-2 md:col-start-auto font-mono text-[11.5px] font-semibold text-muted md:text-right">
+                {study.authority}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+
+      <p id="labEmpty" class="hidden py-8 px-3 text-sm text-muted border-b border-rule">
+        No encontramos coincidencias exactas. Usa el bloque de abajo para enviarnos tu acta o listado y te confirmamos el alcance.
+      </p>
+
+      <!-- BLOCK 3: PROCESS ESCAPE HATCH -->
+      <section class="mt-10 bg-paper border border-rule border-l-4 border-l-navy-900 rounded-[2px] p-7 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <h2 class="text-xl md:text-2xl font-bold text-navy-900 leading-snug mb-2">
+            ¿Tienes un requerimiento de inspección y no sabes qué estudios te aplican?
+          </h2>
+          <p class="text-sm text-muted leading-relaxed">
+            Envíanos tu acta, oficio o listado y te indicamos el alcance exacto que requiere tu planta.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+          <a
+            href={rescueWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="contact_intent"
+            data-track-channel="whatsapp"
+            data-track-placement="lab_escape_hatch"
+            data-track-service="Laboratorio Industrial"
+            class="inline-flex items-center justify-center px-4 py-3 rounded-[2px] bg-navy-900 text-white text-xs font-semibold no-underline hover:bg-steel-600 transition-colors"
+          >
+            Enviar por WhatsApp ↗
+          </a>
+          <a
+            href="#contacto"
+            class="inline-flex items-center justify-center px-4 py-3 rounded-[2px] border border-navy-900 bg-white text-navy-900 text-xs font-semibold no-underline hover:bg-paper transition-colors"
+          >
+            Enviar por formulario
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Reusable Contact Section (receives selected studies when user clicks "Ir al formulario") -->
+  <ContactSection
+    heading="Solicita tu cotización de laboratorio"
+    subtitle="Indícanos normas aplicables, ubicación de tu planta, procesos y número de puntos de evaluación."
+    defaultService="Estudios de laboratorio y ambiente laboral"
+    pageKey="laboratorio"
+  />
+
+  <!-- Sticky Multi-Study Selection Tray -->
+  <aside
+    id="selectionTray"
+    aria-live="polite"
+    data-whatsapp={SITE.contact.whatsappDigits}
+    class="fixed bottom-0 inset-x-0 z-50 bg-navy-950 text-white border-t border-white/20 translate-y-full transition-transform duration-200"
+  >
+    <div class="max-w-[1120px] mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong id="trayCount" class="text-sm">0 estudios seleccionados</strong>
+        <span id="trayCodes" class="block font-mono text-[11px] text-steel-400 mt-0.5"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="trayClear"
+          type="button"
+          class="px-3.5 py-2 text-xs font-semibold text-white/75 border border-white/25 rounded-[2px] hover:text-white hover:border-white cursor-pointer"
+        >
+          Limpiar
+        </button>
+        <button
+          id="trayToForm"
+          type="button"
+          class="px-4 py-2 text-xs font-semibold text-white border border-white/40 rounded-[2px] hover:bg-white/10 cursor-pointer"
+        >
+          Pasar al formulario
+        </button>
+        <a
+          id="trayWhatsApp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 text-xs font-semibold bg-white text-navy-950 rounded-[2px] no-underline hover:bg-steel-400 hover:text-white transition-colors"
+        >
+          Cotizar en WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+</BaseLayout>
+
+<script>
+  import { buildWhatsAppUrl } from '../lib/contact';
+  import { trackEvent } from '../lib/tracking';
+
+  const searchInput = document.getElementById('labSearch') as HTMLInputElement | null;
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-tab'));
+  const rows = Array.from(document.querySelectorAll<HTMLLabelElement>('.lab-row'));
+  const countEl = document.getElementById('labCount');
+  const emptyEl = document.getElementById('labEmpty');
+
+  const tray = document.getElementById('selectionTray');
+  const trayCount = document.getElementById('trayCount');
+  const trayCodes = document.getElementById('trayCodes');
+  const trayClear = document.getElementById('trayClear');
+  const trayToForm = document.getElementById('trayToForm');
+  const trayWhatsApp = document.getElementById('trayWhatsApp') as HTMLAnchorElement | null;
+
+  let currentAuth = 'ALL';
+  const selected = new Map<string, { code: string; name: string }>();
+
+  const applyFilter = () => {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    rows.forEach((row) => {
+      const auth = row.dataset.auth || '';
+      const haystack = row.dataset.search || '';
+      const show = (currentAuth === 'ALL' || auth === currentAuth) && (!q || haystack.includes(q));
+      row.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = `Mostrando ${visible} de ${rows.length} estudios`;
+    }
+    if (emptyEl) {
+      emptyEl.classList.toggle('hidden', visible > 0);
+    }
+  };
+
+  const syncTray = () => {
+    if (!tray || !trayCount || !trayCodes || !trayWhatsApp) return;
+    const list = Array.from(selected.values());
+    const hasItems = list.length > 0;
+    tray.classList.toggle('translate-y-full', !hasItems);
+    tray.classList.toggle('translate-y-0', hasItems);
+
+    trayCount.textContent =
+      list.length === 1 ? '1 estudio seleccionado' : `${list.length} estudios seleccionados`;
+    trayCodes.textContent = list.map((item) => item.code).join(' · ');
+
+    const waDigits = tray.dataset.whatsapp || '527227222581';
+    const msg = `Hola DISE Industrial, solicito cotización de los siguientes estudios de laboratorio:\n${list
+      .map((item) => `- ${item.code}: ${item.name}`)
+      .join('\n')}`;
+    trayWhatsApp.href = buildWhatsAppUrl(waDigits, msg);
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      currentAuth = tab.dataset.auth || 'ALL';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-navy-900', active);
+        t.classList.toggle('border-navy-900', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('bg-paper', !active);
+        t.classList.toggle('border-rule', !active);
+        t.classList.toggle('text-navy-900', !active);
+        const sub = t.querySelector('span');
+        if (sub) {
+          sub.classList.toggle('text-white/75', active);
+          sub.classList.toggle('text-muted', !active);
+        }
+      });
+      applyFilter();
+    });
+  });
+
+  rows.forEach((row) => {
+    const check = row.querySelector<HTMLInputElement>('.lab-check');
+    const id = row.dataset.id || '';
+    const code = row.dataset.code || '';
+    const name = row.dataset.name || '';
+    if (!check) return;
+
+    check.addEventListener('change', () => {
+      if (check.checked) {
+        selected.set(id, { code, name });
+        row.classList.add('bg-[#edf3f9]');
+      } else {
+        selected.delete(id);
+        row.classList.remove('bg-[#edf3f9]');
+      }
+      syncTray();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilter);
+
+  trayClear?.addEventListener('click', () => {
+    selected.clear();
+    rows.forEach((row) => {
+      const check = row.querySelector<HTMLInputElement>('.lab-check');
+      if (check) check.checked = false;
+      row.classList.remove('bg-[#edf3f9]');
+    });
+    syncTray();
+  });
+
+  trayWhatsApp?.addEventListener('click', () => {
+    trackEvent({
+      event: 'lab_selection_quote',
+      contact_channel: 'whatsapp',
+      contact_placement: 'lab_selection_tray',
+      service_category: 'Laboratorio Industrial',
+      landing_page: 'laboratorio',
+      selected_count: selected.size,
+    });
+  });
+
+  trayToForm?.addEventListener('click', () => {
+    const details = document.getElementById('details') as HTMLTextAreaElement | null;
+    const service = document.getElementById('service') as HTMLSelectElement | null;
+    const list = Array.from(selected.values());
+    if (service) service.value = 'Estudios de laboratorio y ambiente laboral';
+    if (details && list.length) {
+      details.value = `Solicito cotización de los siguientes estudios de laboratorio:\n${list
+        .map((item) => `- ${item.code}: ${item.name}`)
+        .join('\n')}`;
+    }
+    trackEvent({
+      event: 'lab_selection_quote',
+      contact_channel: 'email',
+      contact_placement: 'lab_selection_tray',
+      service_category: 'Laboratorio Industrial',
+      landing_page: 'laboratorio',
+      selected_count: selected.size,
+    });
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
