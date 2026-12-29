@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DiseLogo from '../components/DiseLogo.astro';
+import EditorialPhoto from '../components/EditorialPhoto.astro';
 import FaqSection from '../components/FaqSection.astro';
 import ContactSection from '../components/ContactSection.astro';
+import homePlantaImg from '../assets/images/home-planta-industrial.webp';
 import { SITE } from '../config/site';
 import { ACTIVE_SERVICES } from '../data/services';
 import { GENERAL_FAQS } from '../data/faqs';
@@ -166,6 +168,15 @@ const whatsappHref = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encode
             )
           }
         </div>
+
+        <EditorialPhoto
+          src={homePlantaImg}
+          alt="Interior de planta industrial con instalaciones de manufactura moderna"
+          tone="light"
+          aspectClass="aspect-[16/10]"
+          eager={false}
+          class="mt-6 max-w-sm"
+        />
       </div>
 
       <div class="lg:col-span-7 border-t border-navy-900">

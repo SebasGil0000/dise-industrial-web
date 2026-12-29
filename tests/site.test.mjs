@@ -344,4 +344,32 @@ describe('Site integrity and business rules', () => {
     assert.match(navbarSrc, /const quoteHref = isServicePage \? '#contacto' : '\/contacto\/'/);
     assert.match(navbarSrc, /href=\{quoteHref\}/);
   });
+
+  it('integrates curated editorial photography across Home and all 5 service pages', () => {
+    const expectedAssets = [
+      'src/assets/images/home-planta-industrial.webp',
+      'src/assets/images/stps-auditoria-planta.webp',
+      'src/assets/images/capacitacion-montacargas.webp',
+      'src/assets/images/laboratorio-tubos-ensayo.webp',
+      'src/assets/images/proteccion-civil-brigada.webp',
+      'src/assets/images/gestion-ambiental-planta-agua.webp',
+    ];
+    for (const rel of expectedAssets) {
+      assert.ok(fs.existsSync(path.join(webRoot, rel)), `Missing image asset: ${rel}`);
+    }
+
+    const pages = [
+      'src/pages/index.astro',
+      'src/pages/consultoria-stps.astro',
+      'src/pages/capacitacion.astro',
+      'src/pages/laboratorio.astro',
+      'src/pages/proteccion-civil.astro',
+      'src/pages/gestion-ambiental.astro',
+    ];
+    for (const rel of pages) {
+      const pageSrc = fs.readFileSync(path.join(webRoot, rel), 'utf8');
+      assert.match(pageSrc, /import EditorialPhoto from '\.\.\/components\/EditorialPhoto\.astro'/, `Missing EditorialPhoto import in ${rel}`);
+      assert.match(pageSrc, /<EditorialPhoto[\s\S]*?alt="[^"]{15,}"/, `Missing descriptive alt text on EditorialPhoto in ${rel}`);
+    }
+  });
 });
