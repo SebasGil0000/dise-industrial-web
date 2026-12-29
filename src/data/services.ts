@@ -11,53 +11,53 @@ export interface ServiceItem {
 export const ACTIVE_SERVICES: ServiceItem[] = [
   {
     number: '01',
-    slug: 'laboratorio',
-    title: 'Laboratorio Industrial',
-    shortScope: 'STPS · SEMARNAT',
-    summary:
-      'Catálogo de 28 estudios y pruebas normativas organizados por autoridad reguladora para localizar y cotizar en segundos.',
-    href: '/laboratorio/',
-    contactOption: 'Estudios de laboratorio y ambiente laboral',
-  },
-  {
-    number: '02',
     slug: 'consultoria-stps',
     title: 'Consultoría STPS',
     shortScope: 'NOM-STPS',
     summary:
-      'Diagnóstico de cumplimiento, organización de evidencias y acompañamiento técnico para auditorías e inspecciones laborales.',
+      'Diagnóstico de cumplimiento, selección por norma NOM-STPS, organización de evidencias y acompañamiento para auditorías e inspecciones laborales.',
     href: '/consultoria-stps/',
     contactOption: 'Seguridad e higiene industrial (STPS)',
   },
   {
-    number: '03',
-    slug: 'gestion-ambiental',
-    title: 'Gestión Ambiental',
-    shortScope: 'AMBIENTAL',
-    summary:
-      'Estudios, permisos, evaluaciones de impacto ambiental, control de emisiones, manejo de residuos y gestión ante autoridades.',
-    href: '/gestion-ambiental/',
-    contactOption: 'Medio ambiente y gestión gubernamental',
-  },
-  {
-    number: '04',
+    number: '02',
     slug: 'capacitacion',
     title: 'Capacitación',
-    shortScope: 'FORMACIÓN',
+    shortScope: 'MÉXICO · COLOMBIA',
     summary:
-      '36 cursos técnicos en seguridad STPS, trabajos de riesgo, maquinaria, brigadas de emergencia, logística CTPAT y liderazgo.',
+      'Cursos técnicos en seguridad STPS, trabajos de riesgo, maquinaria, brigadas de emergencia, logística CTPAT y liderazgo. Disponible en México y Colombia.',
     href: '/capacitacion/',
     contactOption: 'Capacitación especializada',
   },
   {
-    number: '05',
+    number: '03',
+    slug: 'laboratorio',
+    title: 'Laboratorio Acreditado',
+    shortScope: 'STPS · SEMARNAT',
+    summary:
+      'Catálogo de 25 estudios y pruebas normativas organizados por autoridad reguladora para localizar y cotizar en segundos.',
+    href: '/laboratorio/',
+    contactOption: 'Estudios de laboratorio acreditado',
+  },
+  {
+    number: '04',
     slug: 'proteccion-civil',
     title: 'Protección Civil',
     shortScope: 'PREVENCIÓN',
     summary:
-      'Programas internos de protección civil, estudios de vulnerabilidad, formación de brigadas, simulacros y continuidad operativa.',
+      'Programas internos de protección civil, análisis de vulnerabilidad, dictámenes eléctrico, de gas y estructural, simulacros y brigadas.',
     href: '/proteccion-civil/',
     contactOption: 'Protección civil',
+  },
+  {
+    number: '05',
+    slug: 'gestion-ambiental',
+    title: 'Gestión Ambiental',
+    shortScope: 'AMBIENTAL',
+    summary:
+      'Trámites y estudios ambientales: residuos peligrosos, manejo especial (NOM-161), asesoría RPBI (NOM-087), COI, COA, ERA, PPA y MIA.',
+    href: '/gestion-ambiental/',
+    contactOption: 'Medio ambiente y gestión gubernamental',
   },
 ];
 

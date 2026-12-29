@@ -6,8 +6,8 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
 ---
 
 <BaseLayout
-  title="Laboratorio de Ensayos y Pruebas Normativas | DISE Industrial"
-  description="Catálogo de 28 estudios de laboratorio industrial organizados por autoridad reguladora: STPS, SEMARNAT, CDMX/SEDEMA y SSA."
+  title="Laboratorio Acreditado de Ensayos y Pruebas Normativas | DISE Industrial"
+  description="Catálogo de 25 estudios de laboratorio acreditado organizados por autoridad reguladora: STPS, SEMARNAT, CDMX/SEDEMA y SSA."
   pageKey="laboratorio"
 >
   <!-- BLOCK 1: BRIEF AUTHORITY HEADER -->
@@ -15,19 +15,19 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
     <div class="max-w-[1120px] mx-auto">
       <a
         href="/"
-        class="inline-block text-xs font-medium text-steel-400 hover:text-white no-underline mb-4"
+        class="inline-block text-sm font-medium text-steel-400 hover:text-white no-underline mb-4"
       >
         ← Volver al inicio
       </a>
       <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em] mb-3">
-        Laboratorio de Ensayos y Pruebas Normativas
+        Laboratorio Acreditado
       </h1>
-      <p class="text-[15.5px] md:text-base text-white/78 max-w-3xl mb-7 leading-relaxed">
-        Evaluaciones técnicas de ambiente laboral, emisiones a la atmósfera, agua y residuos para cumplimiento federal y local.
+      <p class="text-base text-white/85 max-w-3xl mb-7 leading-relaxed">
+        Evaluaciones técnicas de ambiente laboral, emisiones a la atmósfera, agua y residuos para cumplimiento federal y local en toda la República Mexicana.
       </p>
 
-      <div class="pt-5 border-t border-white/15">
-        <p class="text-xs text-white/70 max-w-3xl leading-relaxed">
+      <div class="pt-5 border-t border-white/20">
+        <p class="text-[13.5px] text-white/85 max-w-3xl leading-relaxed">
           {SITE.disclaimers.accreditation}
         </p>
       </div>
@@ -38,12 +38,14 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
   <main class="py-12 md:py-14 px-6 md:px-8 bg-white">
     <div class="max-w-[1120px] mx-auto">
       <div class="mb-5">
-        <label for="labSearch" class="sr-only">Buscar norma o estudio</label>
+        <label for="labSearch" class="block text-sm font-semibold text-navy-900 mb-2">
+          Buscar norma o estudio
+        </label>
         <input
           id="labSearch"
           type="search"
-          placeholder="Busca tu norma o tema en segundos (ej. ruido, NOM-011, agua residual, emisiones, SEDEMA)..."
-          class="w-full px-4 py-3.5 border border-navy-900 rounded-[2px] text-sm text-navy-900 placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-steel-400"
+          placeholder="Ej. iluminacion, NOM 011, NOM010, ruido, agua residual, NADF 005..."
+          class="w-full px-4 py-3.5 border border-navy-900 rounded-[2px] text-[15px] text-navy-900 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-steel-600"
         />
       </div>
 
@@ -61,8 +63,8 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
               data-auth={tab.id}
               class="lab-tab group flex flex-col items-start gap-0.5 px-4 py-2.5 border rounded-[2px] text-left cursor-pointer transition-colors bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white aria-selected:bg-navy-900 aria-selected:border-navy-900 aria-selected:text-white aria-selected:hover:bg-navy-800 aria-selected:hover:border-navy-800"
             >
-              <strong class="text-[13px] font-bold">{tab.label}</strong>
-              <span class="text-[11px] text-muted group-aria-selected:text-white/75">
+              <strong class="text-sm font-bold">{tab.label}</strong>
+              <span class="text-xs text-muted group-aria-selected:text-white/85">
                 {tab.subtitle}
               </span>
             </button>
@@ -70,8 +72,8 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
         }
       </div>
 
-      <div class="flex flex-wrap justify-between items-center gap-2 py-3 text-xs text-muted">
-        <span id="labCount">Mostrando {LAB_STUDIES.length} de {LAB_STUDIES.length} estudios</span>
+      <div class="flex flex-wrap justify-between items-center gap-2 py-3 text-sm text-muted">
+        <span id="labCount" class="font-medium text-navy-900">Mostrando {LAB_STUDIES.length} de {LAB_STUDIES.length} estudios</span>
         <span>Marca los estudios que necesitas para cotizarlos juntos</span>
       </div>
 
@@ -79,30 +81,30 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
         {
           LAB_STUDIES.map((study) => (
             <label
-              class="lab-row grid grid-cols-[28px_1fr] md:grid-cols-[32px_185px_1fr_140px_125px] gap-2.5 md:gap-4 items-start md:items-center py-4 px-3 border-b border-rule cursor-pointer hover:bg-paper transition-colors select-none"
+              class="lab-row grid grid-cols-[28px_1fr] md:grid-cols-[32px_195px_1fr_145px_130px] gap-2.5 md:gap-4 items-start md:items-center py-4 px-3 border-b border-rule cursor-pointer hover:bg-paper transition-colors select-none"
               data-id={study.id}
               data-auth={study.authority}
               data-code={study.code}
               data-name={study.name}
-              data-search={`${study.authority} ${study.code} ${study.name} ${study.description} ${study.focus}`.toLowerCase()}
+              data-search={`${study.authority} ${study.code} ${study.name} ${study.description} ${study.focus}`}
             >
               <input
                 type="checkbox"
                 class="lab-check w-[18px] h-[18px] mt-0.5 md:mt-0 accent-navy-900 cursor-pointer"
               />
-              <span class="font-mono text-xs font-semibold text-navy-900">
+              <span class="font-mono text-[13px] font-semibold text-navy-900">
                 {study.code}
               </span>
               <div class="col-start-2 md:col-start-auto">
-                <strong class="block text-sm font-bold text-navy-900">
+                <strong class="block text-[15px] font-bold text-navy-900">
                   {study.name}
                 </strong>
-                <span class="text-xs text-muted">{study.description}</span>
+                <span class="text-[13.5px] text-muted leading-relaxed">{study.description}</span>
               </div>
-              <span class="col-start-2 md:col-start-auto font-mono text-[11px] text-steel-600 border border-rule bg-white px-2 py-0.5 rounded-[2px] w-fit">
+              <span class="col-start-2 md:col-start-auto font-mono text-xs text-steel-600 border border-rule bg-white px-2.5 py-1 rounded-[2px] w-fit">
                 {study.focus}
               </span>
-              <span class="col-start-2 md:col-start-auto font-mono text-[11.5px] font-semibold text-muted md:text-right">
+              <span class="col-start-2 md:col-start-auto font-mono text-xs font-semibold text-muted md:text-right">
                 {study.authority}
               </span>
             </label>
@@ -110,7 +112,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
         }
       </div>
 
-      <p id="labEmpty" class="hidden py-8 px-3 text-sm text-muted border-b border-rule">
+      <p id="labEmpty" class="hidden py-8 px-3 text-[15px] text-muted border-b border-rule">
         No encontramos coincidencias exactas. Usa el bloque de abajo para indicarnos tu requerimiento y te confirmamos el alcance.
       </p>
 
@@ -120,7 +122,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
           <h2 class="text-xl md:text-2xl font-bold text-navy-900 leading-snug mb-2">
             ¿Tienes un requerimiento de inspección y no sabes qué estudios te aplican?
           </h2>
-          <p class="text-sm text-muted leading-relaxed">
+          <p class="text-[15px] text-muted leading-relaxed">
             Compártenos tu acta, oficio o listado y te indicamos el alcance exacto que requiere tu planta.
           </p>
         </div>
@@ -128,7 +130,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
           <button
             id="escapeHatchBtn"
             type="button"
-            class="inline-flex items-center justify-center px-5 py-3 rounded-[2px] bg-navy-900 text-white text-xs font-semibold hover:bg-steel-600 transition-colors cursor-pointer"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-[2px] bg-navy-900 text-white text-sm font-semibold hover:bg-steel-600 transition-colors cursor-pointer"
           >
             Solicitar orientación técnica →
           </button>
@@ -141,7 +143,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
   <ContactSection
     heading="Solicita tu cotización de laboratorio"
     subtitle="Indícanos normas aplicables, ubicación de tu planta, procesos y número de puntos de evaluación."
-    defaultService="Estudios de laboratorio y ambiente laboral"
+    defaultService="Estudios de laboratorio acreditado"
     pageKey="laboratorio"
   />
 
@@ -178,6 +180,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
 
 <script>
   import { trackEvent } from '../lib/tracking';
+  import { matchesSmartSearch } from '../lib/search';
 
   const searchInput = document.getElementById('labSearch') as HTMLInputElement | null;
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-tab'));
@@ -196,13 +199,16 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
   const selected = new Map<string, { code: string; name: string }>();
 
   const applyFilter = () => {
-    const q = (searchInput?.value || '').trim().toLowerCase();
+    const q = searchInput?.value || '';
     let visible = 0;
 
     rows.forEach((row) => {
       const auth = row.dataset.auth || '';
       const haystack = row.dataset.search || '';
-      const show = (currentAuth === 'ALL' || auth === currentAuth) && (!q || haystack.includes(q));
+      const code = row.dataset.code || '';
+      const show =
+        (currentAuth === 'ALL' || auth === currentAuth) &&
+        matchesSmartSearch(q, haystack, code);
       row.classList.toggle('hidden', !show);
       if (show) visible += 1;
     });
@@ -269,8 +275,9 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
   const scrollToFormWithText = (text: string) => {
     const details = document.getElementById('details') as HTMLTextAreaElement | null;
     const service = document.getElementById('service') as HTMLSelectElement | null;
-    if (service) service.value = 'Estudios de laboratorio y ambiente laboral';
+    if (service) service.value = 'Estudios de laboratorio acreditado';
     if (details) details.value = text;
+    window.dispatchEvent(new CustomEvent('dise:open-contact-form'));
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -278,7 +285,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
     const list = Array.from(selected.values());
     if (list.length) {
       scrollToFormWithText(
-        `Solicito cotización de los siguientes estudios de laboratorio:\n${list
+        `Solicito cotización de los siguientes estudios de laboratorio acreditado:\n${list
           .map((item) => `- ${item.code}: ${item.name}`)
           .join('\n')}`,
       );
@@ -287,7 +294,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
       event: 'lab_selection_quote',
       contact_channel: 'email',
       contact_placement: 'lab_selection_tray',
-      service_category: 'Laboratorio Industrial',
+      service_category: 'Laboratorio Acreditado',
       landing_page: 'laboratorio',
       selected_count: selected.size,
     });
@@ -301,7 +308,7 @@ import { AUTHORITY_TABS, LAB_STUDIES } from '../data/laboratory';
       event: 'contact_intent',
       contact_channel: 'email',
       contact_placement: 'lab_escape_hatch',
-      service_category: 'Laboratorio Industrial',
+      service_category: 'Laboratorio Acreditado',
       landing_page: 'laboratorio',
     });
   });

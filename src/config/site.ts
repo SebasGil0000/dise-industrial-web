@@ -7,15 +7,25 @@ export const SITE = {
   name: 'DISE Industrial',
   url: 'https://diseindustrial.com',
   description:
-    'Consultoría en cumplimiento normativo STPS, estudios de laboratorio industrial, gestión ambiental, capacitación especializada y protección civil.',
+    'Consultoría en cumplimiento normativo STPS, capacitación especializada, estudios de laboratorio acreditado, protección civil y gestión ambiental.',
   contact: {
-    // Hidden across the UI until final official phone, email, and WhatsApp are confirmed
-    showDirectChannels: false,
-    phoneDisplay: '',
-    phoneE164: '',
-    whatsappDigits: '',
-    email: '',
+    // Temporary placeholders visible for client layout review; replace with official numbers/email once confirmed
+    showDirectChannels: true,
+    isPlaceholderContact: true,
+    phoneDisplay: '123 456 7890',
+    phoneE164: '+521234567890',
+    whatsappDisplay: '123 456 7890',
+    whatsappDigits: '521234567890',
+    email: 'ejemplo@diseindustrial.com',
     formEndpoint: '/contacto.php',
+  },
+  coverage: {
+    national:
+      'Cobertura en toda la República Mexicana para todos nuestros servicios.',
+    trainingInternational:
+      'Capacitación especializada disponible en todo México y Colombia.',
+    summary:
+      'Cobertura en toda la República Mexicana (todos los servicios) · Capacitación también en Colombia.',
   },
   tracking: {
     gtmId: import.meta.env.PUBLIC_GTM_ID || 'GTM-NCRSMMZW',
@@ -23,11 +33,11 @@ export const SITE = {
     enableGtm: import.meta.env.PUBLIC_ENABLE_GTM === 'true',
   },
   nav: [
-    { label: 'Laboratorio', href: '/laboratorio/' },
     { label: 'Consultoría STPS', href: '/consultoria-stps/' },
-    { label: 'Gestión Ambiental', href: '/gestion-ambiental/' },
     { label: 'Capacitación', href: '/capacitacion/' },
+    { label: 'Laboratorio Acreditado', href: '/laboratorio/' },
     { label: 'Protección Civil', href: '/proteccion-civil/' },
+    { label: 'Gestión Ambiental', href: '/gestion-ambiental/' },
   ] satisfies NavItem[],
   disclaimers: {
     general:

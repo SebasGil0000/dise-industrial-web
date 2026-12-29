@@ -29,7 +29,7 @@ export const AUTHORITY_TABS: AuthorityTab[] = [
   {
     id: 'ALL',
     label: 'Todos',
-    subtitle: 'Catálogo completo (28)',
+    subtitle: 'Catálogo completo (25)',
   },
   {
     id: 'STPS',
@@ -54,7 +54,15 @@ export const AUTHORITY_TABS: AuthorityTab[] = [
 ];
 
 export const LAB_STUDIES: LabStudy[] = [
-  // STPS — Ambiente laboral y seguridad (7)
+  // STPS — Ambiente laboral y seguridad (8)
+  {
+    id: 'nom-010-stps-2014',
+    authority: 'STPS',
+    code: 'NOM-010-STPS-2014',
+    name: 'Agentes químicos contaminantes del ambiente laboral',
+    description: 'Reconocimiento y evaluación de agentes químicos contaminantes del ambiente laboral.',
+    focus: 'Ambiente laboral',
+  },
   {
     id: 'nom-011-stps-2001',
     authority: 'STPS',
@@ -112,7 +120,7 @@ export const LAB_STUDIES: LabStudy[] = [
     focus: 'Ambiente laboral',
   },
 
-  // SEMARNAT — Medio ambiente federal (16: Atmósfera, Agua y Residuos)
+  // SEMARNAT — Medio ambiente federal (12: Atmósfera, Agua y Residuos)
   {
     id: 'nom-043-semarnat-1993',
     authority: 'SEMARNAT',
@@ -181,8 +189,8 @@ export const LAB_STUDIES: LabStudy[] = [
     id: 'nom-052-semarnat-2005',
     authority: 'SEMARNAT',
     code: 'NOM-052-SEMARNAT-2005',
-    name: 'Identificación de residuos peligrosos',
-    description: 'Criterios para identificar, clasificar y enlistar residuos peligrosos.',
+    name: 'Caracterización de peligrosidad de residuos',
+    description: 'Criterios para identificar y caracterizar la peligrosidad de residuos.',
     focus: 'Residuos',
   },
   {
@@ -202,43 +210,11 @@ export const LAB_STUDIES: LabStudy[] = [
     focus: 'Residuos',
   },
   {
-    id: 'nom-087-semarnat-ssa1-2002',
-    authority: 'SEMARNAT',
-    code: 'NOM-087-SEMARNAT-SSA1-2002',
-    name: 'Residuos biológico-infecciosos (RPBI)',
-    description: 'Manejo de residuos peligrosos biológico-infecciosos.',
-    focus: 'Residuos',
-  },
-  {
     id: 'nom-133-semarnat-2015',
     authority: 'SEMARNAT',
     code: 'NOM-133-SEMARNAT-2015',
     name: 'Bifenilos policlorados (BPC)',
     description: 'Muestreo y análisis de bifenilos policlorados.',
-    focus: 'Residuos',
-  },
-  {
-    id: 'nom-161-semarnat-2011',
-    authority: 'SEMARNAT',
-    code: 'NOM-161-SEMARNAT-2011',
-    name: 'Residuos de manejo especial',
-    description: 'Clasificación y planes de manejo.',
-    focus: 'Residuos',
-  },
-  {
-    id: 'analisis-creti',
-    authority: 'SEMARNAT',
-    code: 'Análisis CRETI',
-    name: 'Caracterización CRETI',
-    description: 'Muestreo y análisis de residuos peligrosos.',
-    focus: 'Residuos',
-  },
-  {
-    id: 'biologico-infeccioso',
-    authority: 'SEMARNAT',
-    code: 'Biológico-infeccioso',
-    name: 'Análisis biológico-infeccioso',
-    description: 'Muestreo y análisis de residuos biológico-infecciosos.',
     focus: 'Residuos',
   },
 
@@ -252,11 +228,11 @@ export const LAB_STUDIES: LabStudy[] = [
     focus: 'Atmósfera',
   },
   {
-    id: 'nadf-005-ambt-2006',
+    id: 'nadf-005-ambt-2013',
     authority: 'CDMX / SEDEMA',
-    code: 'NADF-005-AMBT-2006 · CDMX',
+    code: 'NADF-005-AMBT-2013 · CDMX',
     name: 'Emisiones sonoras',
-    description: 'Medición de emisiones sonoras.',
+    description: 'Condiciones de medición y límites máximos permisibles de emisiones sonoras.',
     focus: 'Atmósfera',
   },
   {
