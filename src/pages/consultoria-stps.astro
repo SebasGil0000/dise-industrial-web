@@ -2,81 +2,169 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
 import {
+  STPS_CATEGORY_TABS,
   STPS_COVERAGE,
   STPS_DELIVERABLES,
   STPS_DISCLAIMER,
+  STPS_NORMS,
   STPS_PILLARS,
 } from '../data/stps';
 ---
 
 <BaseLayout
-  title="Consultoría STPS y Seguridad e Higiene Industrial | DISE Industrial"
-  description="Diagnóstico de cumplimiento NOM-STPS, organización de evidencias y acompañamiento técnico para empresas en Toluca, Lerma, Metepec y zona industrial."
+  title="Consultoría STPS y Cumplimiento Normativo | DISE Industrial"
+  description="Diagnóstico de cumplimiento NOM-STPS, catálogo seleccionable de normas oficiales, organización de evidencias y acompañamiento técnico en toda la República Mexicana."
   pageKey="consultoria-stps"
 >
   <section class="bg-navy-950 text-white pt-28 pb-14 px-6 md:px-8 border-b border-navy-900">
     <div class="max-w-[1120px] mx-auto">
-      <a href="/" class="inline-block text-xs font-medium text-steel-400 hover:text-white no-underline mb-4">
+      <a href="/" class="inline-block text-sm font-medium text-steel-400 hover:text-white no-underline mb-4">
         ← Volver al inicio
       </a>
       <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em] mb-4 max-w-3xl">
-        Seguridad e higiene industrial y cumplimiento STPS.
+        Consultoría STPS y cumplimiento normativo.
       </h1>
-      <p class="text-[15.5px] md:text-base text-white/78 max-w-2xl mb-6 leading-relaxed">
-        Identifica obligaciones, detecta brechas y organiza un plan de acción para tu centro de trabajo. Te acompañamos desde el diagnóstico hasta la revisión de evidencias.
+      <p class="text-base text-white/85 max-w-2xl mb-5 leading-relaxed">
+        Identifica obligaciones, detecta brechas y organiza un plan de acción para tu centro de trabajo. Selecciona las normas que necesitas atender o solicita un diagnóstico integral.
       </p>
-      <p class="text-xs font-mono text-steel-400 mb-7 max-w-3xl">
+      <p class="text-sm font-mono text-steel-400 mb-7 max-w-3xl leading-relaxed">
         {STPS_COVERAGE}
       </p>
       <div class="flex flex-wrap gap-3">
         <a
-          href="#contacto"
-          class="inline-flex items-center px-5 py-3 rounded-[2px] bg-white text-navy-950 text-xs font-semibold no-underline hover:bg-steel-400 hover:text-white transition-colors"
+          href="#normas-stps"
+          class="inline-flex items-center px-5 py-3 rounded-[2px] bg-white text-navy-950 text-sm font-semibold no-underline hover:bg-steel-400 hover:text-navy-950 transition-colors"
         >
-          Solicitar propuesta →
+          Seleccionar normas NOM-STPS ↓
+        </a>
+        <a
+          href="#contacto"
+          class="inline-flex items-center px-5 py-3 rounded-[2px] border border-white/40 text-white text-sm font-semibold no-underline hover:border-white hover:bg-white/10 transition-colors"
+        >
+          Solicitar diagnóstico general →
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Approach Pillars -->
-  <section class="py-16 md:py-20 px-6 md:px-8 bg-white border-b border-rule">
+  <!-- Selectable NOM-STPS Catalog -->
+  <main id="normas-stps" class="py-14 md:py-16 px-6 md:px-8 bg-white border-b border-rule scroll-mt-20">
+    <div class="max-w-[1120px] mx-auto">
+      <div class="max-w-3xl mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-2">
+          Catálogo de normas NOM-STPS
+        </h2>
+        <p class="text-[15px] text-muted leading-relaxed">
+          Busca por número de norma o tema, filtra por clasificación oficial y marca las normas que tu empresa requiere evaluar o implementar.
+        </p>
+      </div>
+
+      <div class="mb-5">
+        <label for="stpsSearch" class="block text-sm font-semibold text-navy-900 mb-2">
+          Buscar norma STPS
+        </label>
+        <input
+          id="stpsSearch"
+          type="search"
+          placeholder="Ej. NOM 002, NOM035, incendios, alturas, ergonomia, ruido, electricidad..."
+          class="w-full px-4 py-3.5 border border-navy-900 rounded-[2px] text-[15px] text-navy-900 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-steel-600"
+        />
+      </div>
+
+      <div
+        class="flex flex-wrap gap-2 pb-4 border-b border-rule mb-2"
+        role="tablist"
+        aria-label="Clasificación de normas STPS"
+      >
+        {
+          STPS_CATEGORY_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-category={tab.id}
+              class="stps-tab group flex flex-col items-start gap-0.5 px-4 py-2.5 border rounded-[2px] text-left cursor-pointer transition-colors bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white aria-selected:bg-navy-900 aria-selected:border-navy-900 aria-selected:text-white aria-selected:hover:bg-navy-800 aria-selected:hover:border-navy-800"
+            >
+              <strong class="text-sm font-bold">{tab.label}</strong>
+              <span class="text-xs text-muted group-aria-selected:text-white/85">
+                {tab.subtitle}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-2 py-3 text-sm text-muted">
+        <span id="stpsCount" class="font-medium text-navy-900">
+          Mostrando {STPS_NORMS.length} de {STPS_NORMS.length} normas
+        </span>
+        <span>Marca las normas de tu interés para enviarlas directo al formulario</span>
+      </div>
+
+      <div id="stpsList" class="border-t border-navy-900">
+        {
+          STPS_NORMS.map((norm) => (
+            <label
+              class="stps-row grid grid-cols-[28px_1fr] md:grid-cols-[32px_185px_1fr_135px] gap-2.5 md:gap-4 items-start md:items-center py-4 px-3 border-b border-rule cursor-pointer hover:bg-paper transition-colors select-none"
+              data-id={norm.id}
+              data-category={norm.category}
+              data-code={norm.code}
+              data-name={norm.name}
+              data-search={`${norm.code} ${norm.name} ${norm.description} ${norm.category}`}
+            >
+              <input
+                type="checkbox"
+                class="stps-check w-[18px] h-[18px] mt-0.5 md:mt-0 accent-navy-900 cursor-pointer"
+              />
+              <span class="font-mono text-[13px] font-semibold text-navy-900">
+                {norm.code}
+              </span>
+              <div class="col-start-2 md:col-start-auto">
+                <strong class="block text-[15px] font-bold text-navy-900">
+                  {norm.name}
+                </strong>
+                <span class="text-[13.5px] text-muted leading-relaxed">
+                  {norm.description}
+                </span>
+              </div>
+              <span class="col-start-2 md:col-start-auto font-mono text-xs text-steel-600 border border-rule bg-white px-2.5 py-1 rounded-[2px] w-fit md:justify-self-end">
+                {norm.category}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+
+      <p id="stpsEmpty" class="hidden py-8 px-3 text-[15px] text-muted border-b border-rule">
+        No encontramos una norma con ese criterio. Escríbenos abajo el giro de tu planta y te indicamos qué normas te aplican.
+      </p>
+    </div>
+  </main>
+
+  <!-- Approach Pillars & Deliverables -->
+  <section class="py-14 md:py-16 px-6 md:px-8 bg-paper border-b border-rule">
     <div class="max-w-[1120px] mx-auto">
       <div class="max-w-2xl mb-10">
         <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-3">
           De la necesidad al plan de acción
         </h2>
-        <p class="text-sm md:text-[15px] text-muted">
-          Definimos el servicio según tus procesos, instalaciones, documentación disponible y prioridades.
+        <p class="text-[15px] text-muted leading-relaxed">
+          Definimos el alcance según tus procesos, instalaciones, documentación disponible y prioridades de inspección.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-navy-900">
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-navy-900 mb-12">
         {
           STPS_PILLARS.map((item, idx) => (
             <article class="py-7 md:pr-8 md:pl-6 first:md:pl-0 border-b md:border-b-0 md:border-r last:border-r-0 border-rule">
-              <span class="block font-mono text-xs font-semibold text-steel-600 mb-3">
+              <span class="block font-mono text-xs font-semibold text-steel-600 mb-2.5">
                 0{idx + 1}
               </span>
               <h3 class="text-lg font-bold text-navy-900 mb-2">{item.title}</h3>
-              <p class="text-sm text-muted leading-relaxed">{item.description}</p>
+              <p class="text-[14.5px] text-muted leading-relaxed">{item.description}</p>
             </article>
           ))
         }
-      </div>
-    </div>
-  </section>
-
-  <!-- Deliverables -->
-  <section class="py-16 md:py-20 px-6 md:px-8 bg-paper border-b border-rule">
-    <div class="max-w-[1120px] mx-auto">
-      <div class="max-w-2xl mb-10">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-3">
-          Claridad sobre lo que recibirás
-        </h2>
-        <p class="text-sm md:text-[15px] text-muted">
-          La propuesta especificará actividades, responsables, plazos, exclusiones e inversión. Según el servicio contratado, podrá incluir:
-        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -84,13 +172,13 @@ import {
           STPS_DELIVERABLES.map((item) => (
             <article class="bg-white border border-rule rounded-[2px] p-6">
               <h3 class="text-base font-bold text-navy-900 mb-2">{item.title}</h3>
-              <p class="text-sm text-muted leading-relaxed">{item.description}</p>
+              <p class="text-[14.5px] text-muted leading-relaxed">{item.description}</p>
             </article>
           ))
         }
       </div>
 
-      <p class="text-xs text-muted mt-8 pt-6 border-t border-rule max-w-3xl leading-relaxed">
+      <p class="text-[13.5px] text-muted mt-8 pt-6 border-t border-rule max-w-3xl leading-relaxed">
         {STPS_DISCLAIMER}
       </p>
     </div>
@@ -98,8 +186,153 @@ import {
 
   <ContactSection
     heading="Solicita tu propuesta STPS"
-    subtitle="Indícanos ubicación de la planta, giro y necesidad para orientar tu cotización."
+    subtitle="Indícanos ubicación de la planta, giro y normas o requerimientos que necesitas atender."
     defaultService="Seguridad e higiene industrial (STPS)"
     pageKey="consultoria-stps"
   />
+
+  <!-- Sticky Multi-Norm Selection Tray -->
+  <aside
+    id="stpsTray"
+    aria-live="polite"
+    class="fixed bottom-0 inset-x-0 z-50 bg-navy-950 text-white border-t border-white/20 translate-y-full transition-transform duration-200"
+  >
+    <div class="max-w-[1120px] mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong id="stpsTrayCount" class="text-sm">0 normas seleccionadas</strong>
+        <span id="stpsTrayCodes" class="block font-mono text-xs text-steel-400 mt-0.5"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="stpsTrayClear"
+          type="button"
+          class="px-3.5 py-2 text-xs font-semibold text-white/85 border border-white/30 rounded-[2px] hover:text-white hover:border-white cursor-pointer"
+        >
+          Limpiar
+        </button>
+        <button
+          id="stpsTrayToForm"
+          type="button"
+          class="px-4 py-2 text-xs font-semibold bg-white text-navy-950 rounded-[2px] hover:bg-steel-400 hover:text-navy-950 transition-colors cursor-pointer"
+        >
+          Cotizar normas seleccionadas →
+        </button>
+      </div>
+    </div>
+  </aside>
 </BaseLayout>
+
+<script>
+  import { matchesSmartSearch } from '../lib/search';
+  import { trackEvent } from '../lib/tracking';
+
+  const searchInput = document.getElementById('stpsSearch') as HTMLInputElement | null;
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.stps-tab'));
+  const rows = Array.from(document.querySelectorAll<HTMLLabelElement>('.stps-row'));
+  const countEl = document.getElementById('stpsCount');
+  const emptyEl = document.getElementById('stpsEmpty');
+
+  const tray = document.getElementById('stpsTray');
+  const trayCount = document.getElementById('stpsTrayCount');
+  const trayCodes = document.getElementById('stpsTrayCodes');
+  const trayClear = document.getElementById('stpsTrayClear');
+  const trayToForm = document.getElementById('stpsTrayToForm');
+
+  let currentCategory = 'ALL';
+  const selected = new Map<string, { code: string; name: string }>();
+
+  const applyFilter = () => {
+    const q = searchInput?.value || '';
+    let visible = 0;
+
+    rows.forEach((row) => {
+      const cat = row.dataset.category || '';
+      const haystack = row.dataset.search || '';
+      const code = row.dataset.code || '';
+      const show =
+        (currentCategory === 'ALL' || cat === currentCategory) &&
+        matchesSmartSearch(q, haystack, code);
+      row.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = `Mostrando ${visible} de ${rows.length} normas`;
+    }
+    if (emptyEl) {
+      emptyEl.classList.toggle('hidden', visible > 0);
+    }
+  };
+
+  const syncTray = () => {
+    if (!tray || !trayCount || !trayCodes) return;
+    const list = Array.from(selected.values());
+    const hasItems = list.length > 0;
+    tray.classList.toggle('translate-y-full', !hasItems);
+    tray.classList.toggle('translate-y-0', hasItems);
+    trayCount.textContent =
+      list.length === 1 ? '1 norma seleccionada' : `${list.length} normas seleccionadas`;
+    trayCodes.textContent = list.map((item) => item.code).join(' · ');
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      currentCategory = tab.dataset.category || 'ALL';
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      applyFilter();
+    });
+  });
+
+  rows.forEach((row) => {
+    const check = row.querySelector<HTMLInputElement>('.stps-check');
+    const id = row.dataset.id || '';
+    const code = row.dataset.code || '';
+    const name = row.dataset.name || '';
+    if (!check) return;
+
+    check.addEventListener('change', () => {
+      if (check.checked) {
+        selected.set(id, { code, name });
+        row.classList.add('bg-[#edf3f9]');
+      } else {
+        selected.delete(id);
+        row.classList.remove('bg-[#edf3f9]');
+      }
+      syncTray();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilter);
+
+  trayClear?.addEventListener('click', () => {
+    selected.clear();
+    rows.forEach((row) => {
+      const check = row.querySelector<HTMLInputElement>('.stps-check');
+      if (check) check.checked = false;
+      row.classList.remove('bg-[#edf3f9]');
+    });
+    syncTray();
+  });
+
+  trayToForm?.addEventListener('click', () => {
+    const list = Array.from(selected.values());
+    const service = document.getElementById('service') as HTMLSelectElement | null;
+    const details = document.getElementById('details') as HTMLTextAreaElement | null;
+    if (service) service.value = 'Seguridad e higiene industrial (STPS)';
+    if (details && list.length) {
+      details.value = `Solicito consultoría / cotización para las siguientes normas STPS:\n${list
+        .map((item) => `- ${item.code}: ${item.name}`)
+        .join('\n')}`;
+    }
+    window.dispatchEvent(new CustomEvent('dise:open-contact-form'));
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+    trackEvent({
+      event: 'contact_intent',
+      contact_channel: 'email',
+      contact_placement: 'stps_selection_tray',
+      service_category: 'Consultoría STPS',
+      landing_page: 'consultoria-stps',
+      selected_count: selected.size,
+    });
+  });
+</script>

@@ -1,90 +1,151 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
+import { SITE } from '../config/site';
 import { PROCESS_STEPS } from '../data/services';
-
-const AREAS = [
-  {
-    title: 'Estudios y evaluaciones de impacto ambiental',
-    description:
-      'Integración técnica y seguimiento documental para proyectos, ampliaciones y operación industrial.',
-  },
-  {
-    title: 'Emisiones a la atmósfera y control ambiental',
-    description:
-      'Alineación normativa con SEMARNAT y autoridades estatales o locales para fuentes fijas y reportes.',
-  },
-  {
-    title: 'Manejo regulado de residuos',
-    description:
-      'Clasificación, planes de manejo de residuos peligrosos y de manejo especial, manifiestos y soporte técnico.',
-  },
-  {
-    title: 'Permisos y gestión ante autoridades',
-    description:
-      'Acompañamiento en trámites ambientales, licencias y atención a requerimientos gubernamentales.',
-  },
-];
+import { ENVIRONMENTAL_SERVICES, ENVIRONMENTAL_TABS } from '../data/environmental';
 ---
 
 <BaseLayout
   title="Gestión Ambiental y Cumplimiento Normativo | DISE Industrial"
-  description="Estudios, permisos, evaluaciones de impacto ambiental, control de emisiones, residuos y gestión ante autoridades ambientales."
+  description="Trámites y estudios ambientales seleccionables en todo México: NOM-161, asesoría RPBI NOM-087, planes de manejo, COI, COA, MIA, ERA y PPA."
   pageKey="gestion-ambiental"
 >
   <section class="bg-navy-950 text-white pt-28 pb-14 px-6 md:px-8 border-b border-navy-900">
     <div class="max-w-[1120px] mx-auto">
-      <a href="/" class="inline-block text-xs font-medium text-steel-400 hover:text-white no-underline mb-4">
+      <a href="/" class="inline-block text-sm font-medium text-steel-400 hover:text-white no-underline mb-4">
         ← Volver al inicio
       </a>
       <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em] mb-4 max-w-3xl">
-        Medio ambiente y gestión gubernamental.
+        Gestión Ambiental y trámites regulatorios.
       </h1>
-      <p class="text-[15.5px] md:text-base text-white/78 max-w-2xl mb-7 leading-relaxed">
-        Estudios, permisos, evaluaciones de impacto ambiental, control de emisiones, residuos y acompañamiento en gestión ante autoridades federales y locales.
+      <p class="text-base text-white/85 max-w-2xl mb-4 leading-relaxed">
+        Integramos estudios, planes de manejo, licencias y reportes anuales ante SEMARNAT y autoridades estatales. Selecciona los trámites que tu operación requiere para cotizarlos juntos.
+      </p>
+      <p class="text-sm font-mono text-steel-400 mb-7">
+        {SITE.coverage.national}
       </p>
       <div class="flex flex-wrap gap-3">
         <a
-          href="#contacto"
-          class="inline-flex items-center px-5 py-3 rounded-[2px] bg-white text-navy-950 text-xs font-semibold no-underline hover:bg-steel-400 hover:text-white transition-colors"
+          href="#servicios-ambientales"
+          class="inline-flex items-center px-5 py-3 rounded-[2px] bg-white text-navy-950 text-sm font-semibold no-underline hover:bg-steel-400 hover:text-navy-950 transition-colors"
         >
-          Solicitar propuesta
+          Seleccionar trámites ambientales ↓
         </a>
         <a
           href="/laboratorio/"
-          class="inline-flex items-center px-5 py-3 rounded-[2px] border border-white/35 text-white text-xs font-semibold no-underline hover:border-white hover:bg-white/5 transition-colors"
+          class="inline-flex items-center px-5 py-3 rounded-[2px] border border-white/40 text-white text-sm font-semibold no-underline hover:border-white hover:bg-white/10 transition-colors"
         >
-          Ver estudios ambientales en Laboratorio →
+          Ver pruebas en Laboratorio Acreditado →
         </a>
       </div>
     </div>
   </section>
 
-  <section class="py-16 md:py-20 px-6 md:px-8 bg-white border-b border-rule">
+  <!-- Original Selectable Portfolio Grid by Environmental Track -->
+  <main id="servicios-ambientales" class="py-14 md:py-16 px-6 md:px-8 bg-white border-b border-rule scroll-mt-20">
     <div class="max-w-[1120px] mx-auto">
-      <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-8">
-        Áreas de atención ambiental
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-navy-900">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-2">
+            Selecciona tus requerimientos ambientales
+          </h2>
+          <p class="text-[15px] text-muted leading-relaxed">
+            Filtra por frente regulatorio o busca por norma o trámite (ej. NOM-161, RPBI, COA, MIA, ERA, PPA).
+          </p>
+        </div>
+        <div class="w-full lg:w-[340px]">
+          <label for="envSearch" class="block text-sm font-semibold text-navy-900 mb-1.5">
+            Buscar trámite o norma
+          </label>
+          <input
+            id="envSearch"
+            type="search"
+            placeholder="Ej. NOM161, RPBI, COA, MIA, residuos..."
+            class="w-full px-3.5 py-2.5 border border-navy-900 rounded-[2px] text-[15px] text-navy-900 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-steel-600"
+          />
+        </div>
+      </div>
+
+      <div
+        class="flex flex-wrap gap-2 pb-4 border-b border-rule mb-5"
+        role="tablist"
+        aria-label="Frentes de gestión ambiental"
+      >
         {
-          AREAS.map((area, idx) => (
-            <article class="py-7 md:px-6 first:md:pl-0 border-b border-rule md:odd:border-r md:odd:pl-0">
-              <span class="block font-mono text-xs font-semibold text-steel-600 mb-2">
-                0{idx + 1}
+          ENVIRONMENTAL_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-track={tab.id}
+              class="env-tab group flex flex-col items-start gap-0.5 px-4 py-2.5 border rounded-[2px] text-left cursor-pointer transition-colors bg-paper border-rule text-navy-900 hover:border-navy-900 hover:bg-white aria-selected:bg-navy-900 aria-selected:border-navy-900 aria-selected:text-white aria-selected:hover:bg-navy-800 aria-selected:hover:border-navy-800"
+            >
+              <strong class="text-sm font-bold">{tab.label}</strong>
+              <span class="text-xs text-muted group-aria-selected:text-white/85">
+                {tab.subtitle}
               </span>
-              <h3 class="text-lg font-bold text-navy-900 mb-2">{area.title}</h3>
-              <p class="text-sm text-muted leading-relaxed">{area.description}</p>
-            </article>
+            </button>
           ))
         }
       </div>
-    </div>
-  </section>
 
-  <section class="py-16 md:py-20 px-6 md:px-8 bg-paper">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-5 text-sm text-muted">
+        <span id="envCount" class="font-medium text-navy-900">
+          Mostrando {ENVIRONMENTAL_SERVICES.length} de {ENVIRONMENTAL_SERVICES.length} servicios
+        </span>
+        <span>Marca una o varias opciones para armar tu solicitud de cotización</span>
+      </div>
+
+      <div id="envGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {
+          ENVIRONMENTAL_SERVICES.map((item) => (
+            <label
+              class="env-card group flex items-start gap-3.5 p-5 border border-rule rounded-[2px] bg-white hover:border-navy-900 hover:bg-paper transition-colors cursor-pointer select-none"
+              data-id={item.id}
+              data-track={item.track}
+              data-code={item.code}
+              data-title={item.title}
+              data-search={`${item.code} ${item.title} ${item.description} ${item.deliverableHint} ${item.track}`}
+            >
+              <input
+                type="checkbox"
+                class="env-check w-[18px] h-[18px] mt-1 shrink-0 accent-navy-900 cursor-pointer"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-xs font-semibold text-steel-600">
+                    {item.code}
+                  </span>
+                  <span class="font-mono text-[11.5px] text-muted bg-paper border border-rule px-2 py-0.5 rounded-[2px]">
+                    {item.track}
+                  </span>
+                </div>
+                <h3 class="text-base font-bold text-navy-900 mb-1.5 leading-snug">
+                  {item.title}
+                </h3>
+                <p class="text-[14px] text-muted leading-relaxed mb-2.5">
+                  {item.description}
+                </p>
+                <span class="block font-mono text-xs text-navy-900/80">
+                  Entregable: {item.deliverableHint}
+                </span>
+              </div>
+            </label>
+          ))
+        }
+      </div>
+
+      <p id="envEmpty" class="hidden py-8 text-[15px] text-muted">
+        No encontramos coincidencias exactas. Describe tu requerimiento ambiental en el formulario inferior y te orientamos.
+      </p>
+    </div>
+  </main>
+
+  <section class="py-14 md:py-16 px-6 md:px-8 bg-paper">
     <div class="max-w-[1120px] mx-auto">
       <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-8">
-        Cómo trabajamos
+        Cómo acompañamos cada gestión
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {
@@ -94,7 +155,7 @@ const AREAS = [
                 {step.number}
               </span>
               <h3 class="text-sm font-bold text-navy-900 mb-1.5">{step.title}</h3>
-              <p class="text-xs text-muted leading-relaxed">{step.description}</p>
+              <p class="text-[13.5px] text-muted leading-relaxed">{step.description}</p>
             </article>
           ))
         }
@@ -108,4 +169,149 @@ const AREAS = [
     defaultService="Medio ambiente y gestión gubernamental"
     pageKey="gestion-ambiental"
   />
+
+  <!-- Sticky Selection Tray -->
+  <aside
+    id="envTray"
+    aria-live="polite"
+    class="fixed bottom-0 inset-x-0 z-50 bg-navy-950 text-white border-t border-white/20 translate-y-full transition-transform duration-200"
+  >
+    <div class="max-w-[1120px] mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong id="envTrayCount" class="text-sm">0 servicios seleccionados</strong>
+        <span id="envTrayCodes" class="block font-mono text-xs text-steel-400 mt-0.5"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="envTrayClear"
+          type="button"
+          class="px-3.5 py-2 text-xs font-semibold text-white/85 border border-white/30 rounded-[2px] hover:text-white hover:border-white cursor-pointer"
+        >
+          Limpiar
+        </button>
+        <button
+          id="envTrayToForm"
+          type="button"
+          class="px-4 py-2 text-xs font-semibold bg-white text-navy-950 rounded-[2px] hover:bg-steel-400 hover:text-navy-950 transition-colors cursor-pointer"
+        >
+          Cotizar seleccionados →
+        </button>
+      </div>
+    </div>
+  </aside>
 </BaseLayout>
+
+<script>
+  import { matchesSmartSearch } from '../lib/search';
+  import { trackEvent } from '../lib/tracking';
+
+  const searchInput = document.getElementById('envSearch') as HTMLInputElement | null;
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.env-tab'));
+  const cards = Array.from(document.querySelectorAll<HTMLLabelElement>('.env-card'));
+  const countEl = document.getElementById('envCount');
+  const emptyEl = document.getElementById('envEmpty');
+
+  const tray = document.getElementById('envTray');
+  const trayCount = document.getElementById('envTrayCount');
+  const trayCodes = document.getElementById('envTrayCodes');
+  const trayClear = document.getElementById('envTrayClear');
+  const trayToForm = document.getElementById('envTrayToForm');
+
+  let currentTrack = 'ALL';
+  const selected = new Map<string, { code: string; title: string }>();
+
+  const applyFilter = () => {
+    const q = searchInput?.value || '';
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const track = card.dataset.track || '';
+      const haystack = card.dataset.search || '';
+      const code = card.dataset.code || '';
+      const show =
+        (currentTrack === 'ALL' || track === currentTrack) &&
+        matchesSmartSearch(q, haystack, code);
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = `Mostrando ${visible} de ${cards.length} servicios`;
+    }
+    if (emptyEl) {
+      emptyEl.classList.toggle('hidden', visible > 0);
+    }
+  };
+
+  const syncTray = () => {
+    if (!tray || !trayCount || !trayCodes) return;
+    const list = Array.from(selected.values());
+    const hasItems = list.length > 0;
+    tray.classList.toggle('translate-y-full', !hasItems);
+    tray.classList.toggle('translate-y-0', hasItems);
+    trayCount.textContent =
+      list.length === 1 ? '1 servicio seleccionado' : `${list.length} servicios seleccionados`;
+    trayCodes.textContent = list.map((item) => item.code).join(' · ');
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      currentTrack = tab.dataset.track || 'ALL';
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      applyFilter();
+    });
+  });
+
+  cards.forEach((card) => {
+    const check = card.querySelector<HTMLInputElement>('.env-check');
+    const id = card.dataset.id || '';
+    const code = card.dataset.code || '';
+    const title = card.dataset.title || '';
+    if (!check) return;
+
+    check.addEventListener('change', () => {
+      if (check.checked) {
+        selected.set(id, { code, title });
+        card.classList.add('bg-[#edf3f9]', 'border-navy-900');
+      } else {
+        selected.delete(id);
+        card.classList.remove('bg-[#edf3f9]', 'border-navy-900');
+      }
+      syncTray();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilter);
+
+  trayClear?.addEventListener('click', () => {
+    selected.clear();
+    cards.forEach((card) => {
+      const check = card.querySelector<HTMLInputElement>('.env-check');
+      if (check) check.checked = false;
+      card.classList.remove('bg-[#edf3f9]', 'border-navy-900');
+    });
+    syncTray();
+  });
+
+  trayToForm?.addEventListener('click', () => {
+    const list = Array.from(selected.values());
+    const service = document.getElementById('service') as HTMLSelectElement | null;
+    const details = document.getElementById('details') as HTMLTextAreaElement | null;
+    if (service) service.value = 'Medio ambiente y gestión gubernamental';
+    if (details && list.length) {
+      details.value = `Solicito cotización de los siguientes servicios de gestión ambiental:\n${list
+        .map((item) => `- ${item.code}: ${item.title}`)
+        .join('\n')}`;
+    }
+    window.dispatchEvent(new CustomEvent('dise:open-contact-form'));
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+    trackEvent({
+      event: 'contact_intent',
+      contact_channel: 'email',
+      contact_placement: 'environmental_selection_tray',
+      service_category: 'Gestión Ambiental',
+      landing_page: 'gestion-ambiental',
+      selected_count: selected.size,
+    });
+  });
+</script>
