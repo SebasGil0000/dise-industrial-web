@@ -60,6 +60,7 @@ describe('Site integrity and business rules', () => {
     assert.match(contactSrc, /id="name"/);
     assert.match(contactSrc, /id="company"/);
     assert.doesNotMatch(contactSrc, /Nombre y empresa/i);
+    assert.doesNotMatch(contactSrc, /Toluca/i);
   });
 
   it('uses aria-selected hover states on laboratory and training tabs so active text stays visible on hover', () => {
