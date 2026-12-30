@@ -2,7 +2,8 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://diseindustrial.com',
+  site: process.env.SITE_URL || 'https://diseindustrial.com',
+  base: process.env.SITE_BASE || '/',
   output: 'static',
   trailingSlash: 'always',
   image: {
