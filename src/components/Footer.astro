@@ -1,29 +1,27 @@
 ---
 import { SITE } from '../config/site';
-
-const whatsappHref = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encodeURIComponent('Hola DISE Industrial, solicito información y cotización.')}`;
 ---
 
 <footer class="bg-navy-950 text-white/80 border-t border-white/15">
   <div class="max-w-[1240px] mx-auto px-6 md:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
-      <div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15 items-start">
+      <div class="md:col-span-6">
         <a href="/" class="font-extrabold text-sm tracking-[0.08em] text-white no-underline">
           DISE<span class="font-medium text-steel-400 ml-1">Industrial</span>
         </a>
-        <p class="text-[13.5px] text-white/75 mt-3 max-w-xs leading-relaxed">
+        <p class="text-[13.5px] text-white/75 mt-3 max-w-sm leading-relaxed">
           Consultoría STPS, capacitación, laboratorio acreditado, protección civil y gestión ambiental.
         </p>
-        <p class="text-xs text-steel-400 mt-3 max-w-xs leading-relaxed">
+        <p class="text-xs text-steel-400 mt-3 max-w-sm leading-relaxed">
           {SITE.coverage.summary}
         </p>
       </div>
 
-      <div>
-        <h2 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-steel-400 mb-3">
+      <div class="md:col-span-6">
+        <h2 class="text-xs font-semibold tracking-[0.09em] uppercase text-steel-400 mb-3">
           Servicios
         </h2>
-        <ul class="space-y-2.5 text-[13.5px] list-none">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] list-none">
           {
             SITE.nav.map((item) => (
               <li>
@@ -34,59 +32,6 @@ const whatsappHref = `https://wa.me/${SITE.contact.whatsappDigits}?text=${encode
             ))
           }
         </ul>
-      </div>
-
-      <div>
-        <h2 class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-steel-400 mb-3">
-          Contacto directo
-        </h2>
-        {
-          SITE.contact.showDirectChannels && (
-            <ul class="space-y-2 text-[13.5px] list-none mb-5">
-              <li>
-                <a
-                  href={`tel:${SITE.contact.phoneE164}`}
-                  data-track-event="contact_intent"
-                  data-track-channel="phone"
-                  data-track-placement="footer"
-                  class="text-white/90 hover:text-steel-400 no-underline transition-colors"
-                >
-                  Tel: {SITE.contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track-event="contact_intent"
-                  data-track-channel="whatsapp"
-                  data-track-placement="footer"
-                  class="text-white/90 hover:text-steel-400 no-underline transition-colors"
-                >
-                  WhatsApp: {SITE.contact.whatsappDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${SITE.contact.email}`}
-                  data-track-event="contact_intent"
-                  data-track-channel="email"
-                  data-track-placement="footer"
-                  class="text-white/90 hover:text-steel-400 no-underline transition-colors break-all"
-                >
-                  {SITE.contact.email}
-                </a>
-              </li>
-            </ul>
-          )
-        }
-        <a
-          href="/contacto/"
-          class="inline-flex items-center text-xs font-semibold text-white border border-white/35 rounded-[2px] px-4 py-2 no-underline hover:bg-steel-600 hover:border-steel-600 transition-colors"
-        >
-          Ir al formulario →
-        </a>
       </div>
     </div>
 

@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   src: ImageMetadata;
   alt: string;
+  variant?: 'thumbnail' | 'backdrop' | 'frame';
   tone?: 'dark' | 'light';
   aspectClass?: string;
   positionClass?: string;
@@ -15,10 +16,11 @@ interface Props {
 const {
   src,
   alt,
+  variant = 'frame',
   tone = 'dark',
-  aspectClass = 'aspect-[4/3] lg:aspect-[5/4]',
+  aspectClass = variant === 'thumbnail' ? 'aspect-[16/10]' : 'aspect-[4/3] lg:aspect-[5/4]',
   positionClass = 'object-center',
-  eager = true,
+  eager = variant === 'backdrop',
   class: className = '',
 } = Astro.props;
 
@@ -33,24 +35,81 @@ const veilClasses =
     : 'bg-gradient-to-tr from-navy-950/15 via-transparent to-transparent ring-1 ring-inset ring-navy-900/10';
 ---
 
-<figure
-  class:list={[
-    'relative overflow-hidden rounded-[2px] border m-0',
-    frameClasses,
-    aspectClass,
-    className,
-  ]}
->
-  <Image
-    src={src}
-    alt={alt}
-    loading={eager ? 'eager' : 'lazy'}
-    fetchpriority={eager ? 'high' : 'auto'}
-    decoding={eager ? 'sync' : 'async'}
-    class:list={['w-full h-full object-cover block', positionClass]}
-  />
-  <div
-    aria-hidden="true"
-    class:list={['pointer-events-none absolute inset-0', veilClasses]}
-  />
-</figure>
+{
+  variant === 'backdrop' ? (
+    <div
+      class:list={[
+        'pointer-events-none select-none absolute inset-0 overflow-hidden',
+        className,
+      ]}
+    >
+      <div class="absolute inset-y-0 right-0 w-full lg:w-[56%]">
+        <Image
+          src={src}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : 'auto'}
+          decoding={eager ? 'sync' : 'async'}
+          class:list={[
+            'w-full h-full object-cover block opacity-20 lg:opacity-55',
+            positionClass,
+          ]}
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/88 lg:via-navy-950/65 to-navy-950/40 lg:to-navy-950/20"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-b from-navy-950/55 via-transparent to-navy-950/75"
+        />
+      </div>
+    </div>
+  ) : variant === 'thumbnail' ? (
+    <figure
+      class:list={[
+        'relative overflow-hidden rounded-[2px] border border-rule bg-paper m-0 shrink-0',
+        aspectClass,
+        className,
+      ]}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding={eager ? 'sync' : 'async'}
+        class:list={[
+          'w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.04]',
+          positionClass,
+        ]}
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-navy-950/18 via-transparent to-transparent ring-1 ring-inset ring-navy-900/10"
+      />
+    </figure>
+  ) : (
+    <figure
+      class:list={[
+        'relative overflow-hidden rounded-[2px] border m-0',
+        frameClasses,
+        aspectClass,
+        className,
+      ]}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding={eager ? 'sync' : 'async'}
+        class:list={['w-full h-full object-cover block', positionClass]}
+      />
+      <div
+        aria-hidden="true"
+        class:list={['pointer-events-none absolute inset-0', veilClasses]}
+      />
+    </figure>
+  )
+}

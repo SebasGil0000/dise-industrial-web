@@ -95,3 +95,44 @@ export function matchesSmartSearch(
 
   return tokens.every((token) => tokenMatchesWords(token, words));
 }
+
+export interface QuickSearchEntry {
+  code: string;
+  title: string;
+  area: string;
+  href: string;
+  search: string;
+}
+
+export interface QuickSearchResult<T extends QuickSearchEntry = QuickSearchEntry> {
+  matches: T[];
+  countsByArea: Record<string, number>;
+  totalForQuery: number;
+}
+
+export function filterQuickSearch<T extends QuickSearchEntry>(
+  items: readonly T[],
+  rawQuery: string,
+  area = 'all',
+): QuickSearchResult<T> {
+  const query = rawQuery.trim();
+  const queryMatches = query
+    ? items.filter((item) => matchesSmartSearch(query, item.search, item.code))
+    : [...items];
+
+  const countsByArea: Record<string, number> = {};
+  for (const item of queryMatches) {
+    countsByArea[item.area] = (countsByArea[item.area] || 0) + 1;
+  }
+
+  const matches =
+    area === 'all'
+      ? queryMatches
+      : queryMatches.filter((item) => item.area === area);
+
+  return {
+    matches,
+    countsByArea,
+    totalForQuery: queryMatches.length,
+  };
+}

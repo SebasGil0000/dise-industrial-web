@@ -20,12 +20,10 @@ export const SITE = {
     formEndpoint: '/contacto.php',
   },
   coverage: {
-    national:
-      'Cobertura en toda la República Mexicana para todos nuestros servicios.',
+    national: 'Cobertura en toda la República Mexicana.',
     trainingInternational:
       'Capacitación especializada disponible en todo México y Colombia.',
-    summary:
-      'Cobertura en toda la República Mexicana (todos los servicios) · Capacitación también en Colombia.',
+    summary: 'Cobertura en toda la República Mexicana.',
   },
   tracking: {
     gtmId: import.meta.env.PUBLIC_GTM_ID || 'GTM-NCRSMMZW',

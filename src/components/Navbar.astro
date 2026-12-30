@@ -30,8 +30,8 @@ const quoteHref = isServicePage ? '#contacto' : '/contacto/';
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'text-[12.5px] font-medium transition-colors no-underline',
-                    active ? 'text-white' : 'text-white/75 hover:text-white',
+                    'nav-link-sweep text-[13px] font-semibold py-1.5 transition-colors no-underline',
+                    active ? 'text-white' : 'text-white/85 hover:text-white',
                   ]}
                 >
                   {item.label}
@@ -49,9 +49,10 @@ const quoteHref = isServicePage ? '#contacto' : '/contacto/';
         data-track-event="contact_intent"
         data-track-channel="email"
         data-track-placement="nav_cta"
-        class="text-xs font-semibold tracking-[0.04em] text-white no-underline px-4 py-2 border border-white/35 rounded-[2px] hover:bg-steel-600 hover:border-steel-600 transition-colors"
+        class="group inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.03em] text-navy-950 bg-white no-underline px-4 py-2 rounded-[2px] shadow-[0_4px_14px_rgba(9,22,37,0.3)] hover:bg-steel-400 hover:text-navy-950 transition-colors"
       >
-        Cotizar
+        <span>Cotizar</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
       </a>
 
       <button

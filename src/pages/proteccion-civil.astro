@@ -4,7 +4,6 @@ import ContactSection from '../components/ContactSection.astro';
 import EditorialPhoto from '../components/EditorialPhoto.astro';
 import pcHeroImg from '../assets/images/proteccion-civil-brigada.webp';
 import { SITE } from '../config/site';
-import { PROCESS_STEPS } from '../data/services';
 import {
   CIVIL_PROTECTION_SERVICES,
   type CivilProtectionGroup,
@@ -22,19 +21,25 @@ const GROUPS: CivilProtectionGroup[] = [
   description="Programas internos de protección civil, análisis de vulnerabilidad, dictamen eléctrico, dictamen de gas, dictamen estructural, simulacros y brigadas en todo México."
   pageKey="proteccion-civil"
 >
-  <section class="bg-navy-950 text-white pt-28 pb-14 px-6 md:px-8 border-b border-navy-900">
-    <div class="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <div class="lg:col-span-7">
+  <section class="relative overflow-hidden bg-navy-950 text-white pt-24 pb-11 md:pt-28 md:pb-14 px-6 md:px-8 border-b border-navy-900">
+    <EditorialPhoto
+      src={pcHeroImg}
+      alt="Brigada de emergencia industrial practicando combate contra incendios con extintores"
+      variant="backdrop"
+      positionClass="object-center"
+    />
+    <div class="relative z-10 max-w-[1120px] mx-auto">
+      <div class="max-w-[640px]">
         <a href="/" class="inline-block text-sm font-medium text-steel-400 hover:text-white no-underline mb-4">
           ← Volver al inicio
         </a>
-        <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em] mb-4 max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-[1.1] tracking-[-0.025em] mb-4">
           Protección civil y continuidad operativa.
         </h1>
-        <p class="text-base text-white/85 max-w-2xl mb-4 leading-relaxed">
+        <p class="text-base text-white/85 max-w-[58ch] mb-4 leading-relaxed">
           Programas internos, análisis de vulnerabilidad, dictámenes técnicos independientes, simulacros y brigadas enfocados en la prevención real y el cumplimiento ante autoridades.
         </p>
-        <p class="text-sm font-mono text-steel-400 mb-7">
+        <p class="text-sm font-medium text-steel-400 mb-7">
           {SITE.coverage.national}
         </p>
         <div class="flex flex-wrap gap-3">
@@ -52,19 +57,11 @@ const GROUPS: CivilProtectionGroup[] = [
           </a>
         </div>
       </div>
-
-      <div class="lg:col-span-5">
-        <EditorialPhoto
-          src={pcHeroImg}
-          alt="Brigada de emergencia industrial practicando combate contra incendios con extintores"
-          positionClass="object-center"
-        />
-      </div>
     </div>
   </section>
 
   <!-- Selectable Civil Protection Catalog -->
-  <main id="servicios-pc" class="py-14 md:py-16 px-6 md:px-8 bg-white border-b border-rule scroll-mt-20">
+  <main id="servicios-pc" class="py-14 md:py-16 px-6 md:px-8 bg-white scroll-mt-20">
     <div class="max-w-[1120px] mx-auto">
       <div class="max-w-2xl mb-8">
         <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-2">
@@ -116,27 +113,6 @@ const GROUPS: CivilProtectionGroup[] = [
       </div>
     </div>
   </main>
-
-  <section class="py-14 md:py-16 px-6 md:px-8 bg-paper">
-    <div class="max-w-[1120px] mx-auto">
-      <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-navy-900 mb-8">
-        Metodología de acompañamiento
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {
-          PROCESS_STEPS.map((step) => (
-            <article class="bg-white border border-rule rounded-[2px] p-5">
-              <span class="block font-mono text-xs font-semibold text-steel-600 mb-2">
-                {step.number}
-              </span>
-              <h3 class="text-sm font-bold text-navy-900 mb-1.5">{step.title}</h3>
-              <p class="text-[13.5px] text-muted leading-relaxed">{step.description}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 
   <ContactSection
     heading="Solicita tu propuesta de protección civil"
